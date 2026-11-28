@@ -96,7 +96,21 @@ export function Footer() {
       <div className="footer-bottom">
         <div className="footer-bottom-inner">
           <p className="footer-copyright">
-            © {new Date().getFullYear()} وِصال (Wisal Digital Invitations). جميع الحقوق محفوظة.
+            © {new Date().getFullYear()} وِصال (Wisal Digital Invitations). جميع الحقوق محفوظة.{' '}
+            <Link
+              to="/admin"
+              title="لوحة تحكم الإدارة"
+              style={{
+                opacity: 0.35,
+                color: 'inherit',
+                textDecoration: 'none',
+                marginRight: '6px',
+                fontSize: '11px',
+                verticalAlign: 'middle'
+              }}
+            >
+              🔒
+            </Link>
           </p>
           <div className="footer-crafted">
             <span>صُنع بكل حب وشغف في مصر</span>
