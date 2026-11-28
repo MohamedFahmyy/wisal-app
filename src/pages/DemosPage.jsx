@@ -122,25 +122,6 @@ export default function DemosPage() {
               صانع روابط الضيوف
             </Link>
 
-            <Link
-              to="/card"
-              style={{
-                background: '#fffdf9',
-                border: '1px solid #eedec7',
-                borderRadius: '999px',
-                padding: '7px 16px',
-                fontSize: '13px',
-                color: '#5a3d1c',
-                fontWeight: 600,
-                textDecoration: 'none',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px'
-              }}
-            >
-              <QrCode size={14} style={{ color: '#87602d' }} />
-              كروت QR المطبوعة للترابيزات
-            </Link>
           </div>
         </div>
       </section>

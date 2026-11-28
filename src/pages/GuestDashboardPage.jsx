@@ -415,6 +415,25 @@ ${filteredResponses
               </option>
             ))}
           </select>
+
+          <Link
+            to={`/card?admin=1&slug=${currentInvitation.slug}`}
+            style={{
+              background: '#f4ebd9',
+              color: '#87602d',
+              border: '1px solid #eedec7',
+              borderRadius: '10px',
+              padding: '9px 16px',
+              fontSize: '13px',
+              fontWeight: 700,
+              textDecoration: 'none',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px'
+            }}
+          >
+            كروت QR للترابيزات 🖨️
+          </Link>
         </div>
 
         {/* Hero Header */}
@@ -1067,7 +1086,7 @@ ${filteredResponses
             </Link>
             <span>·</span>
             <Link
-              to="/card"
+              to={`/card?admin=1&slug=${currentInvitation.slug}`}
               style={{
                 color: '#87602d',
                 fontWeight: 600,

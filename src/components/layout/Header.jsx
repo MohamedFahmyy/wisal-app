@@ -42,15 +42,6 @@ export function Header() {
             <NavLink to="/demos" className={({ isActive }) => (isActive ? 'active' : '')}>
               التصميمات
             </NavLink>
-            <NavLink to="/card" className={({ isActive }) => (isActive ? 'active' : '')}>
-              كروت QR
-            </NavLink>
-            <NavLink to="/guests" className={({ isActive }) => (isActive ? 'active' : '')}>
-              قائمة الضيوف
-            </NavLink>
-            <NavLink to="/links" className={({ isActive }) => (isActive ? 'active' : '')}>
-              صانع الروابط
-            </NavLink>
             <NavLink to="/features" className={({ isActive }) => (isActive ? 'active' : '')}>
               المميزات
             </NavLink>
@@ -106,15 +97,6 @@ export function Header() {
             </NavLink>
             <NavLink to="/demos" onClick={closeMenu}>
               معرض التصميمات
-            </NavLink>
-            <NavLink to="/card" onClick={closeMenu}>
-              كروت QR للطباعة
-            </NavLink>
-            <NavLink to="/guests" onClick={closeMenu}>
-              لوحة إدارة الضيوف
-            </NavLink>
-            <NavLink to="/links" onClick={closeMenu}>
-              صانع روابط المعازيم
             </NavLink>
             <NavLink to="/features" onClick={closeMenu}>
               المميزات والتفاصيل

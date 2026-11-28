@@ -17,11 +17,37 @@ import { trackPageView } from '../utils/analytics';
 
 export default function QRCardPage() {
   const [searchParams] = useSearchParams();
-  const [selectedSlug, setSelectedSlug] = useState('mazen-farida');
+  const slugParam = searchParams.get('slug') || searchParams.get('inv');
+  const [selectedSlug, setSelectedSlug] = useState(() => {
+    if (slugParam && invitations.some((i) => i.slug === slugParam)) {
+      return slugParam;
+    }
+    return 'mazen-farida';
+  });
+
   const [activeTheme, setActiveTheme] = useState('classic'); // 'classic', 'garden', 'midnight', 'katbketab'
   const [coupleNames, setCoupleNames] = useState('مازن & فريدة');
   const [eventDate, setEventDate] = useState('الخميس، 14 يناير 2027');
   const [venueName, setVenueName] = useState('قاعة الياسمين الملكية — القاهرة');
+
+  // Admin access state: only enabled via ?admin=1 or saved admin session
+  const adminParam = searchParams.get('admin');
+  const [isAdmin, setIsAdmin] = useState(() => {
+    if (adminParam === '1' || adminParam === 'true') return true;
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('wisal_admin_mode') === 'true';
+    }
+    return false;
+  });
+
+  useEffect(() => {
+    if (adminParam === '1' || adminParam === 'true') {
+      setIsAdmin(true);
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('wisal_admin_mode', 'true');
+      }
+    }
+  }, [adminParam]);
 
   const defaultDomain = 'https://wisal-app-six.vercel.app';
   const initialDomain = typeof window !== 'undefined' && window.location.origin && !window.location.hostname.includes('localhost') && !window.location.hostname.includes('127.0.0.1')
@@ -129,43 +155,85 @@ export default function QRCardPage() {
         }}
       >
         {/* Navigation Breadcrumb (Screen only) */}
-        <div className="no-print" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Link
-            to="/"
-            style={{
-              color: '#87602d',
-              textDecoration: 'none',
-              fontSize: '14px',
-              fontWeight: 600,
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px'
-            }}
-          >
-            <ArrowRight size={16} />
-            العودة للرئيسية
-          </Link>
+        <div className="no-print" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <Link
+              to={isAdmin ? "/guests" : "/"}
+              style={{
+                color: '#87602d',
+                textDecoration: 'none',
+                fontSize: '14px',
+                fontWeight: 600,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px'
+              }}
+            >
+              <ArrowRight size={16} />
+              {isAdmin ? 'العودة للوحة الإدارة' : 'العودة للرئيسية'}
+            </Link>
 
-          <button
-            onClick={handlePrint}
-            style={{
-              background: 'linear-gradient(135deg, #c79a57, #9a6d36)',
-              color: '#fff',
-              border: 'none',
-              borderRadius: '999px',
-              padding: '9px 20px',
-              fontSize: '14px',
-              fontWeight: 600,
-              cursor: 'pointer',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '8px',
-              boxShadow: '0 6px 18px -6px rgba(154, 109, 54, 0.4)'
-            }}
-          >
-            <Printer size={16} />
-            طباعة الكروت (A6 / PDF)
-          </button>
+            {isAdmin && (
+              <span
+                style={{
+                  background: '#f4ebd9',
+                  color: '#87602d',
+                  border: '1px solid #eedec7',
+                  borderRadius: '999px',
+                  padding: '2px 10px',
+                  fontSize: '11.5px',
+                  fontWeight: 700
+                }}
+              >
+                وضع الإدارة (Admin)
+              </span>
+            )}
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            {isAdmin && (
+              <button
+                type="button"
+                onClick={() => {
+                  setIsAdmin(false);
+                  if (typeof window !== 'undefined') localStorage.removeItem('wisal_admin_mode');
+                }}
+                style={{
+                  background: '#fff',
+                  border: '1px solid #eedec7',
+                  color: '#7a6857',
+                  borderRadius: '999px',
+                  padding: '7px 14px',
+                  fontSize: '12px',
+                  fontWeight: 600,
+                  cursor: 'pointer'
+                }}
+              >
+                عرض كـ زائر عادي
+              </button>
+            )}
+
+            <button
+              onClick={handlePrint}
+              style={{
+                background: 'linear-gradient(135deg, #c79a57, #9a6d36)',
+                color: '#fff',
+                border: 'none',
+                borderRadius: '999px',
+                padding: '9px 20px',
+                fontSize: '14px',
+                fontWeight: 600,
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                boxShadow: '0 6px 18px -6px rgba(154, 109, 54, 0.4)'
+              }}
+            >
+              <Printer size={16} />
+              طباعة الكروت (A6 / PDF)
+            </button>
+          </div>
         </div>
 
         {/* Hero Header (Screen only) */}
@@ -187,101 +255,113 @@ export default function QRCardPage() {
           </p>
         </header>
 
-        {/* Configuration Controls (Screen only) */}
-        <div
-          className="no-print"
-          style={{
-            background: '#fffdfa',
-            border: '1px solid #eedec7',
-            borderRadius: '18px',
-            padding: '20px 24px',
-            boxShadow: '0 12px 30px -16px rgba(90, 61, 28, 0.12)',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '16px'
-          }}
-        >
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
-            {/* Invitation Template Select */}
-            <div style={{ flex: '1 1 240px' }}>
-              <label style={{ display: 'block', fontWeight: 700, fontSize: '13.5px', marginBottom: '6px' }}>
-                اختر الدعوة المرتبطة
-              </label>
-              <select
-                value={selectedSlug}
-                onChange={(e) => setSelectedSlug(e.target.value)}
-                style={{
-                  width: '100%',
-                  padding: '9px 12px',
-                  borderRadius: '10px',
-                  border: '1px solid #eedec7',
-                  background: '#fff',
-                  fontFamily: 'Cairo, sans-serif',
-                  fontSize: '14px'
-                }}
-              >
-                {invitations.map((inv) => (
-                  <option key={inv.slug} value={inv.slug}>
-                    {inv.people.firstPerson} و {inv.people.secondPerson} ({inv.categoryLabel})
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            {/* Base Domain Input */}
-            <div style={{ flex: '1 1 240px' }}>
-              <label style={{ display: 'block', fontWeight: 700, fontSize: '13.5px', marginBottom: '6px' }}>
-                رابط النطاق (Base Domain)
-              </label>
-              <input
-                type="text"
-                value={baseUrl}
-                onChange={(e) => setBaseUrl(e.target.value)}
-                placeholder="https://wisal-app-six.vercel.app"
-                style={{
-                  width: '100%',
-                  padding: '9px 12px',
-                  borderRadius: '10px',
-                  border: '1px solid #eedec7',
-                  background: '#fff',
-                  fontFamily: 'monospace',
-                  direction: 'ltr',
-                  fontSize: '13px'
-                }}
-              />
-              <span style={{ fontSize: '11px', color: '#888', display: 'block', marginTop: '4px' }}>
-                الرابط الحي المضمن داخل كود الـ QR لمسحه بكاميرا الهاتف
+        {/* Configuration Controls (Admin Only - Hidden from regular visitors) */}
+        {isAdmin && (
+          <div
+            className="no-print"
+            style={{
+              background: '#fffdfa',
+              border: '1.5px solid #eedec7',
+              borderRadius: '18px',
+              padding: '20px 24px',
+              boxShadow: '0 12px 30px -16px rgba(90, 61, 28, 0.12)',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '16px'
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid #eedec7', paddingBottom: '10px' }}>
+              <span style={{ fontSize: '13px', fontWeight: 800, color: '#87602d', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <Sparkles size={16} />
+                إعدادات وتخصيص الكروت (لوحة الإدارة فقط)
+              </span>
+              <span style={{ fontSize: '11px', color: '#999' }}>
+                هذه الإعدادات مخفية تماماً عن الزوار العاديين
               </span>
             </div>
 
-            {/* Theme switcher tabs */}
-            <div style={{ flex: '1 1 300px' }}>
-              <label style={{ display: 'block', fontWeight: 700, fontSize: '13.5px', marginBottom: '6px' }}>
-                نمط وألوان الكارت
-              </label>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                {Object.entries(themeStyles).map(([key, item]) => (
-                  <button
-                    key={key}
-                    onClick={() => setActiveTheme(key)}
-                    style={{
-                      padding: '7px 14px',
-                      borderRadius: '999px',
-                      fontSize: '12.5px',
-                      fontWeight: 600,
-                      cursor: 'pointer',
-                      border: activeTheme === key ? '2px solid #87602d' : '1px solid #eedec7',
-                      background: activeTheme === key ? '#f4ebd9' : '#fff',
-                      color: activeTheme === key ? '#5a3d1c' : '#7a6857'
-                    }}
-                  >
-                    {item.label}
-                  </button>
-                ))}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
+              {/* Invitation Template Select */}
+              <div style={{ flex: '1 1 240px' }}>
+                <label style={{ display: 'block', fontWeight: 700, fontSize: '13.5px', marginBottom: '6px' }}>
+                  اختر الدعوة المرتبطة
+                </label>
+                <select
+                  value={selectedSlug}
+                  onChange={(e) => setSelectedSlug(e.target.value)}
+                  style={{
+                    width: '100%',
+                    padding: '9px 12px',
+                    borderRadius: '10px',
+                    border: '1px solid #eedec7',
+                    background: '#fff',
+                    fontFamily: 'Cairo, sans-serif',
+                    fontSize: '14px'
+                  }}
+                >
+                  {invitations.map((inv) => (
+                    <option key={inv.slug} value={inv.slug}>
+                      {inv.people.firstPerson} و {inv.people.secondPerson} ({inv.categoryLabel})
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Base Domain Input */}
+              <div style={{ flex: '1 1 240px' }}>
+                <label style={{ display: 'block', fontWeight: 700, fontSize: '13.5px', marginBottom: '6px' }}>
+                  رابط النطاق (Base Domain)
+                </label>
+                <input
+                  type="text"
+                  value={baseUrl}
+                  onChange={(e) => setBaseUrl(e.target.value)}
+                  placeholder="https://wisal-app-six.vercel.app"
+                  style={{
+                    width: '100%',
+                    padding: '9px 12px',
+                    borderRadius: '10px',
+                    border: '1px solid #eedec7',
+                    background: '#fff',
+                    fontFamily: 'monospace',
+                    direction: 'ltr',
+                    fontSize: '13px'
+                  }}
+                />
+                <span style={{ fontSize: '11px', color: '#888', display: 'block', marginTop: '4px' }}>
+                  الرابط الحي المضمن داخل كود الـ QR لمسحه بكاميرا الهاتف
+                </span>
+              </div>
+
+              {/* Theme switcher tabs */}
+              <div style={{ flex: '1 1 300px' }}>
+                <label style={{ display: 'block', fontWeight: 700, fontSize: '13.5px', marginBottom: '6px' }}>
+                  نمط وألوان الكارت
+                </label>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                  {Object.entries(themeStyles).map(([key, item]) => (
+                    <button
+                      key={key}
+                      onClick={() => setActiveTheme(key)}
+                      style={{
+                        padding: '7px 14px',
+                        borderRadius: '999px',
+                        fontSize: '12.5px',
+                        fontWeight: 600,
+                        cursor: 'pointer',
+                        border: activeTheme === key ? '2px solid #87602d' : '1px solid #eedec7',
+                        background: activeTheme === key ? '#f4ebd9' : '#fff',
+                        color: activeTheme === key ? '#5a3d1c' : '#7a6857'
+                      }}
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        )}
 
         {/* Printable A6 Cards Side-by-Side Grid */}
         <div
@@ -386,80 +466,82 @@ export default function QRCardPage() {
               </div>
             </div>
 
-            {/* Actions & Target URL Preview (Screen only) */}
-            <div
-              className="no-print"
-              style={{
-                marginTop: '12px',
-                background: '#fffdfa',
-                border: '1px solid #eedec7',
-                borderRadius: '12px',
-                padding: '12px 14px',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '8px'
-              }}
-            >
-              <div style={{ fontSize: '12px', color: '#5a3d1c', fontWeight: 700 }}>
-                رابط كارت الدعوة (المضمن في الـ QR):
-              </div>
+            {/* Actions & Target URL Preview (Admin only) */}
+            {isAdmin && (
               <div
+                className="no-print"
                 style={{
-                  fontSize: '11.5px',
-                  color: '#7a6857',
-                  wordBreak: 'break-all',
-                  direction: 'ltr',
-                  textAlign: 'left',
-                  background: '#fcfaf6',
-                  padding: '6px 10px',
-                  borderRadius: '6px',
-                  border: '1px solid #e8dbcb',
-                  fontFamily: 'monospace'
+                  marginTop: '12px',
+                  background: '#fffdfa',
+                  border: '1px solid #eedec7',
+                  borderRadius: '12px',
+                  padding: '12px 14px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '8px'
                 }}
               >
-                {inviteUrl}
-              </div>
-              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                <a
-                  href={inviteUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <div style={{ fontSize: '12px', color: '#5a3d1c', fontWeight: 700 }}>
+                  رابط كارت الدعوة (المضمن في الـ QR):
+                </div>
+                <div
                   style={{
-                    flex: '1',
-                    background: '#87602d',
-                    color: '#fff',
-                    textDecoration: 'none',
-                    fontSize: '12.5px',
-                    fontWeight: 600,
-                    padding: '8px 12px',
-                    borderRadius: '8px',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '4px'
+                    fontSize: '11.5px',
+                    color: '#7a6857',
+                    wordBreak: 'break-all',
+                    direction: 'ltr',
+                    textAlign: 'left',
+                    background: '#fcfaf6',
+                    padding: '6px 10px',
+                    borderRadius: '6px',
+                    border: '1px solid #e8dbcb',
+                    fontFamily: 'monospace'
                   }}
                 >
-                  فتح الرابط للتجربة ↗
-                </a>
-                <button
-                  type="button"
-                  onClick={() => handleCopy(inviteUrl, 'invite')}
-                  style={{
-                    flex: '1',
-                    background: copiedType === 'invite' ? '#2e7d32' : '#f4ebd9',
-                    color: copiedType === 'invite' ? '#fff' : '#5a3d1c',
-                    border: '1px solid #eedec7',
-                    fontSize: '12.5px',
-                    fontWeight: 600,
-                    padding: '8px 12px',
-                    borderRadius: '8px',
-                    cursor: 'pointer'
-                  }}
-                >
-                  {copiedType === 'invite' ? '✓ تم النسخ' : 'نسخ الرابط'}
-                </button>
+                  {inviteUrl}
+                </div>
+                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                  <a
+                    href={inviteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      flex: '1',
+                      background: '#87602d',
+                      color: '#fff',
+                      textDecoration: 'none',
+                      fontSize: '12.5px',
+                      fontWeight: 600,
+                      padding: '8px 12px',
+                      borderRadius: '8px',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '4px'
+                    }}
+                  >
+                    فتح الرابط للتجربة ↗
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(inviteUrl, 'invite')}
+                    style={{
+                      flex: '1',
+                      background: copiedType === 'invite' ? '#2e7d32' : '#f4ebd9',
+                      color: copiedType === 'invite' ? '#fff' : '#5a3d1c',
+                      border: '1px solid #eedec7',
+                      fontSize: '12.5px',
+                      fontWeight: 600,
+                      padding: '8px 12px',
+                      borderRadius: '8px',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    {copiedType === 'invite' ? '✓ تم النسخ' : 'نسخ الرابط'}
+                  </button>
+                </div>
               </div>
-            </div>
+            )}
           </div>
 
           {/* Card 2 Column */}
@@ -557,80 +639,82 @@ export default function QRCardPage() {
               </div>
             </div>
 
-            {/* Actions & Target URL Preview (Screen only) */}
-            <div
-              className="no-print"
-              style={{
-                marginTop: '12px',
-                background: '#fffdfa',
-                border: '1px solid #eedec7',
-                borderRadius: '12px',
-                padding: '12px 14px',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '8px'
-              }}
-            >
-              <div style={{ fontSize: '12px', color: '#5a3d1c', fontWeight: 700 }}>
-                رابط كارت الترابيزات (المضمن في الـ QR):
-              </div>
+            {/* Actions & Target URL Preview (Admin only) */}
+            {isAdmin && (
               <div
+                className="no-print"
                 style={{
-                  fontSize: '11.5px',
-                  color: '#7a6857',
-                  wordBreak: 'break-all',
-                  direction: 'ltr',
-                  textAlign: 'left',
-                  background: '#fcfaf6',
-                  padding: '6px 10px',
-                  borderRadius: '6px',
-                  border: '1px solid #e8dbcb',
-                  fontFamily: 'monospace'
+                  marginTop: '12px',
+                  background: '#fffdfa',
+                  border: '1px solid #eedec7',
+                  borderRadius: '12px',
+                  padding: '12px 14px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '8px'
                 }}
               >
-                {tableWishUrl}
-              </div>
-              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                <a
-                  href={tableWishUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <div style={{ fontSize: '12px', color: '#5a3d1c', fontWeight: 700 }}>
+                  رابط كارت الترابيزات (المضمن في الـ QR):
+                </div>
+                <div
                   style={{
-                    flex: '1',
-                    background: '#87602d',
-                    color: '#fff',
-                    textDecoration: 'none',
-                    fontSize: '12.5px',
-                    fontWeight: 600,
-                    padding: '8px 12px',
-                    borderRadius: '8px',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '4px'
+                    fontSize: '11.5px',
+                    color: '#7a6857',
+                    wordBreak: 'break-all',
+                    direction: 'ltr',
+                    textAlign: 'left',
+                    background: '#fcfaf6',
+                    padding: '6px 10px',
+                    borderRadius: '6px',
+                    border: '1px solid #e8dbcb',
+                    fontFamily: 'monospace'
                   }}
                 >
-                  فتح الرابط للتجربة ↗
-                </a>
-                <button
-                  type="button"
-                  onClick={() => handleCopy(tableWishUrl, 'table')}
-                  style={{
-                    flex: '1',
-                    background: copiedType === 'table' ? '#2e7d32' : '#f4ebd9',
-                    color: copiedType === 'table' ? '#fff' : '#5a3d1c',
-                    border: '1px solid #eedec7',
-                    fontSize: '12.5px',
-                    fontWeight: 600,
-                    padding: '8px 12px',
-                    borderRadius: '8px',
-                    cursor: 'pointer'
-                  }}
-                >
-                  {copiedType === 'table' ? '✓ تم النسخ' : 'نسخ الرابط'}
-                </button>
+                  {tableWishUrl}
+                </div>
+                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                  <a
+                    href={tableWishUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      flex: '1',
+                      background: '#87602d',
+                      color: '#fff',
+                      textDecoration: 'none',
+                      fontSize: '12.5px',
+                      fontWeight: 600,
+                      padding: '8px 12px',
+                      borderRadius: '8px',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '4px'
+                    }}
+                  >
+                    فتح الرابط للتجربة ↗
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(tableWishUrl, 'table')}
+                    style={{
+                      flex: '1',
+                      background: copiedType === 'table' ? '#2e7d32' : '#f4ebd9',
+                      color: copiedType === 'table' ? '#fff' : '#5a3d1c',
+                      border: '1px solid #eedec7',
+                      fontSize: '12.5px',
+                      fontWeight: 600,
+                      padding: '8px 12px',
+                      borderRadius: '8px',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    {copiedType === 'table' ? '✓ تم النسخ' : 'نسخ الرابط'}
+                  </button>
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
 

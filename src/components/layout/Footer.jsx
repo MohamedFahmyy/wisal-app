@@ -47,15 +47,6 @@ export function Footer() {
                 <Link to="/demos">معرض التصميمات ({invitations.length} قالب مميز)</Link>
               </li>
               <li>
-                <Link to="/card">كروت QR المطبوعة للترابيزات</Link>
-              </li>
-              <li>
-                <Link to="/guests">لوحة إدارة قائمة الضيوف</Link>
-              </li>
-              <li>
-                <Link to="/links">صانع روابط المعازيم المخصصة</Link>
-              </li>
-              <li>
                 <Link to="/features">المميزات والتجربة التفاعلية</Link>
               </li>
               <li>
