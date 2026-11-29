@@ -417,7 +417,7 @@ ${filteredResponses
           </select>
 
           <Link
-            to={`/card?admin=1&slug=${currentInvitation.slug}`}
+            to={`/card?admin=1&slug=${activeInvitation?.slug || 'mazen-farida'}`}
             style={{
               background: '#f4ebd9',
               color: '#87602d',
@@ -1086,7 +1086,7 @@ ${filteredResponses
             </Link>
             <span>·</span>
             <Link
-              to={`/card?admin=1&slug=${currentInvitation.slug}`}
+              to={`/card?admin=1&slug=${activeInvitation?.slug || 'mazen-farida'}`}
               style={{
                 color: '#87602d',
                 fontWeight: 600,
