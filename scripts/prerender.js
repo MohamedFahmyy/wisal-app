@@ -437,6 +437,20 @@ const staticPages = [
     url: 'https://wisal-app-six.vercel.app/guests'
   },
   {
+    path: 'admin',
+    title: 'لوحة تحكم الإدارة وإدارة المعازيم — وِصال',
+    description: 'لوحة إدارة ومتابعة تأكيدات الحضور وقائمة الضيوف وكروت الترابيزات المطبوعة.',
+    image: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80',
+    url: 'https://wisal-app-six.vercel.app/admin'
+  },
+  {
+    path: 'dashboard',
+    title: 'لوحة إدارة الحضور والضيوف — وِصال',
+    description: 'لوحة إدارة ومتابعة تأكيدات الحضور وقائمة الضيوف وكروت الترابيزات المطبوعة.',
+    image: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80',
+    url: 'https://wisal-app-six.vercel.app/dashboard'
+  },
+  {
     path: 'links',
     title: 'صانع روابط المعازيم المخصصة عبر واتساب — وِصال',
     description: 'أداة مجانية لتوليد روابط دعوات شخصية باسم كل ضيف مع رسالة جاهزة للإرسال المباشر على واتساب بنقرة واحدة.',
