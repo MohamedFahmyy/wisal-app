@@ -105,11 +105,13 @@ export default function BookScrollInvitationPage({ themeKey = 'rose-blush' }) {
   // Countdown
   const [cd, setCd] = useState({ d: '٠٠', h: '٠٠', m: '٠٠', s: '٠٠' });
 
-  // Horizontal swipe rails active index
+  // Horizontal swipe rails active index & mouse drag state
   const evRailRef = useRef(null);
   const stRailRef = useRef(null);
   const [activeEv, setActiveEv] = useState(0);
   const [activeSt, setActiveSt] = useState(0);
+  const railDragRef = useRef({ active: false, ref: null, startX: 0, startScroll: 0, moved: false });
+  const [draggingRail, setDraggingRail] = useState('');
 
   // Copy address state
   const [copiedAddr, setCopiedAddr] = useState(false);
@@ -345,7 +347,7 @@ export default function BookScrollInvitationPage({ themeKey = 'rose-blush' }) {
     }
   };
 
-  // Horizontal Rail Scroll Sync
+  // Horizontal Rail Scroll Sync, Click-to-Center, Arrows & Mouse Drag
   const handleRailScroll = (ref, setter) => {
     const r = ref.current;
     if (!r) return;
@@ -363,6 +365,43 @@ export default function BookScrollInvitationPage({ themeKey = 'rose-blush' }) {
       }
     });
     setter(best);
+  };
+
+  const scrollRailTo = (ref, idx, setter) => {
+    const r = ref.current;
+    if (!r || !r.children[idx]) return;
+    const child = r.children[idx];
+    const rRect = r.getBoundingClientRect();
+    const cRect = child.getBoundingClientRect();
+    const delta = cRect.left + cRect.width / 2 - (rRect.left + rRect.width / 2);
+    r.scrollBy({ left: delta, behavior: 'smooth' });
+    setter(idx);
+  };
+
+  const onRailMouseDown = (railName, ref, e) => {
+    if (e.button !== 0 || !ref.current) return;
+    railDragRef.current = {
+      active: true,
+      ref: ref.current,
+      startX: e.clientX,
+      startScroll: ref.current.scrollLeft,
+      moved: false
+    };
+    setDraggingRail(railName);
+  };
+
+  const onRailMouseMove = (e) => {
+    const st = railDragRef.current;
+    if (!st.active || !st.ref) return;
+    const dx = e.clientX - st.startX;
+    if (Math.abs(dx) > 5) st.moved = true;
+    st.ref.scrollLeft = st.startScroll - dx;
+  };
+
+  const onRailMouseUp = () => {
+    if (!railDragRef.current.active) return;
+    railDragRef.current.active = false;
+    setDraggingRail('');
   };
 
   // Music toggle
@@ -593,64 +632,136 @@ export default function BookScrollInvitationPage({ themeKey = 'rose-blush' }) {
             <circle cx="89" cy="9" r="2" fill="currentColor" />
           </svg>
 
-          <div
-            ref={evRailRef}
-            className="bs-rail"
-            onScroll={() => handleRailScroll(evRailRef, setActiveEv)}
-          >
-            {data.events.map((ev, idx) => (
-              <article key={ev.name} className={`bs-ev ${idx !== activeEv ? 'is-dim' : ''}`}>
-                <div className="bs-ev-top" style={{ background: ev.colors[0] }}>
-                  <div className="bs-ev-ic">
-                    <EventIcon type={ev.icon} />
+          <div className="bs-rail-wrap">
+            <button
+              type="button"
+              className="bs-rail-arrow bs-rail-arrow--prev"
+              disabled={activeEv <= 0}
+              onClick={() => scrollRailTo(evRailRef, Math.max(0, activeEv - 1), setActiveEv)}
+              aria-label="الفعالية السابقة"
+            >
+              ›
+            </button>
+            <div
+              ref={evRailRef}
+              className={`bs-rail ${draggingRail === 'events' ? 'is-dragging' : ''}`}
+              onScroll={() => handleRailScroll(evRailRef, setActiveEv)}
+              onMouseDown={(e) => onRailMouseDown('events', evRailRef, e)}
+              onMouseMove={onRailMouseMove}
+              onMouseUp={onRailMouseUp}
+              onMouseLeave={onRailMouseUp}
+            >
+              {data.events.map((ev, idx) => (
+                <article
+                  key={ev.name}
+                  className={`bs-ev ${idx !== activeEv ? 'is-dim' : ''}`}
+                  onClick={() => {
+                    if (!railDragRef.current.moved) scrollRailTo(evRailRef, idx, setActiveEv);
+                  }}
+                >
+                  <div className="bs-ev-top" style={{ background: ev.colors[0] }}>
+                    <div className="bs-ev-ic">
+                      <EventIcon type={ev.icon} />
+                    </div>
                   </div>
-                </div>
-                <div className="bs-ev-body">
-                  <h3>{ev.name}</h3>
-                  <p className="bs-ev-when">
-                    {ev.date} · {ev.time}
-                  </p>
-                  <p className="bs-ev-where">{ev.place}</p>
-                  <span className="bs-dress">
-                    <i style={{ background: ev.colors[1] || ev.colors[0] }} />
-                    <span>
-                      <small>طابع الملابس</small>
-                      <b>{ev.dress}</b>
+                  <div className="bs-ev-body">
+                    <h3>{ev.name}</h3>
+                    <p className="bs-ev-when">
+                      {ev.date} · {ev.time}
+                    </p>
+                    <p className="bs-ev-where">{ev.place}</p>
+                    <span className="bs-dress">
+                      <i style={{ background: ev.colors[1] || ev.colors[0] }} />
+                      <span>
+                        <small>طابع الملابس</small>
+                        <b>{ev.dress}</b>
+                      </span>
                     </span>
-                  </span>
-                </div>
-              </article>
-            ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+            <button
+              type="button"
+              className="bs-rail-arrow bs-rail-arrow--next"
+              disabled={activeEv >= data.events.length - 1}
+              onClick={() => scrollRailTo(evRailRef, Math.min(data.events.length - 1, activeEv + 1), setActiveEv)}
+              aria-label="الفعالية التالية"
+            >
+              ‹
+            </button>
           </div>
 
           <div className="bs-dots">
             {data.events.map((ev, i) => (
-              <i key={ev.name} className={i === activeEv ? 'is-on' : ''} />
+              <button
+                key={ev.name}
+                type="button"
+                className={i === activeEv ? 'is-on' : ''}
+                onClick={() => scrollRailTo(evRailRef, i, setActiveEv)}
+                aria-label={ev.name}
+              />
             ))}
           </div>
-          <p className="bs-swipe-lbl">مرّر يميناً ويساراً لاستعراض جميع الفعاليات</p>
+          <p className="bs-swipe-lbl">اسحب أو اضغط على الأسهم لاستعراض جميع الفعاليات</p>
         </section>
 
         {/* 5. OUR STORY ARCH FRAMES */}
         <section className="bs-section" id="story">
           <p className="bs-eyebrow bs-reveal">كيف بدأت الحكاية</p>
           <h2 className="bs-title bs-reveal">حكايتنا</h2>
-          <div
-            ref={stRailRef}
-            className="bs-rail"
-            onScroll={() => handleRailScroll(stRailRef, setActiveSt)}
-          >
-            {data.story.map((item, idx) => (
-              <figure key={item.caption} className={`bs-st ${idx !== activeSt ? 'is-dim' : ''}`}>
-                <div className="bs-st-ph" style={{ backgroundImage: `url("${item.photo}")` }} />
-                <p>{item.caption}</p>
-                <small>{item.when}</small>
-              </figure>
-            ))}
+          <div className="bs-rail-wrap">
+            <button
+              type="button"
+              className="bs-rail-arrow bs-rail-arrow--prev"
+              disabled={activeSt <= 0}
+              onClick={() => scrollRailTo(stRailRef, Math.max(0, activeSt - 1), setActiveSt)}
+              aria-label="الصورة السابقة"
+            >
+              ›
+            </button>
+            <div
+              ref={stRailRef}
+              className={`bs-rail bs-rail--story ${draggingRail === 'story' ? 'is-dragging' : ''}`}
+              onScroll={() => handleRailScroll(stRailRef, setActiveSt)}
+              onMouseDown={(e) => onRailMouseDown('story', stRailRef, e)}
+              onMouseMove={onRailMouseMove}
+              onMouseUp={onRailMouseUp}
+              onMouseLeave={onRailMouseUp}
+            >
+              {data.story.map((item, idx) => (
+                <figure
+                  key={item.caption}
+                  className={`bs-st ${idx !== activeSt ? 'is-dim' : ''}`}
+                  onClick={() => {
+                    if (!railDragRef.current.moved) scrollRailTo(stRailRef, idx, setActiveSt);
+                  }}
+                >
+                  <div className="bs-st-ph" style={{ backgroundImage: `url("${item.photo}")` }} />
+                  <p>{item.caption}</p>
+                  <small>{item.when}</small>
+                </figure>
+              ))}
+            </div>
+            <button
+              type="button"
+              className="bs-rail-arrow bs-rail-arrow--next"
+              disabled={activeSt >= data.story.length - 1}
+              onClick={() => scrollRailTo(stRailRef, Math.min(data.story.length - 1, activeSt + 1), setActiveSt)}
+              aria-label="الصورة التالية"
+            >
+              ‹
+            </button>
           </div>
           <div className="bs-dots">
             {data.story.map((item, i) => (
-              <i key={item.caption} className={i === activeSt ? 'is-on' : ''} />
+              <button
+                key={item.caption}
+                type="button"
+                className={i === activeSt ? 'is-on' : ''}
+                onClick={() => scrollRailTo(stRailRef, i, setActiveSt)}
+                aria-label={item.caption}
+              />
             ))}
           </div>
         </section>
