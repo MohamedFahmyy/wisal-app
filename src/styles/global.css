@@ -1038,6 +1038,14 @@ img {
   background: linear-gradient(135deg, #f3edf8, #ded3eb);
 }
 
+.card-theme-rozana .card-thumbnail-art {
+  background: linear-gradient(145deg, #f2ecdf 0%, #e7ddca 55%, #dfcfb8 100%);
+  color: #3f3b33;
+}
+.card-theme-rozana .emblem-glyph { color: #96492f; }
+.card-theme-rozana .card-person-names { color: #3f3b33; }
+.card-theme-rozana .card-date-line { color: #96492f; }
+
 /* =========================================================================
    HOW IT WORKS (4 Steps)
    ========================================================================= */

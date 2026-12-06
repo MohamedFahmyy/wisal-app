@@ -1802,6 +1802,94 @@ export const invitations = [
       secondaryAccent: '#4a1b21',
       bgMuted: '#3b161b'
     }
+  },
+  {
+    id: 'inv_rozana',
+    slug: 'rozana',
+    template: 'rozana',
+    category: 'wedding',
+    categoryLabel: 'زفاف',
+    categoryLabelEn: 'Wedding',
+    language: 'ar',
+    tag: 'قالب روزنة — الورق الممزّق والختم الطيني',
+    tagEn: 'Rozana — Torn Handmade Paper & Clay Seal',
+    titleAr: 'دعوة زفاف طارق & نور ❀ | قالب روزنة — وِصال',
+    titleEn: 'Tariq & Nour — Rozana Handmade Paper Wedding Invitation | Wisal',
+    description: 'تجربة «روزنة» الريفية الفاخرة: افتتاحية ختم الشمع الطيني وتمزّق الورق اليدوي، بطاقة مسح الغبار التفاعلية لكشف الموعد، عداد أختام شمعية، جدول الحفل، تقويم احفظ الموعد، وحائط التهاني.',
+    descriptionEn: 'The Rozana editorial wedding invitation: interactive clay wax seal tear-open gate, scratch-dust date reveal, botanical watercolor arch, wax-blob countdown, Save-the-Date calendar, RSVP, and live wishes wall.',
+
+    people: {
+      firstPerson: 'طارق',
+      secondPerson: 'نور',
+      firstPersonEn: 'Tariq',
+      secondPersonEn: 'Nour',
+      relation: '&',
+      parentsAr: 'عائلات آل المنصوري وآل فؤاد',
+      parentsEn: 'The Al-Mansouri & Fouad Families'
+    },
+
+    event: {
+      type: 'wedding',
+      title: 'حفل زفاف طارق ونور',
+      titleEn: 'Wedding of Tariq & Nour',
+      subtitle: 'وهنا تبدأ الحكاية',
+      subtitleEn: 'And here the story begins',
+      date: '2027-01-29',
+      time: '19:00',
+      timeFormatted: '٧:٠٠ مساءً',
+      timeFormattedEn: '7:00 PM',
+      dateFormatted: 'الجمعة، ٢٩ يناير ٢٠٢٧',
+      dateFormattedEn: 'Friday, 29 January 2027',
+      timezone: 'Africa/Cairo',
+      description: 'لليلةٍ انتظرناها، ولحكايةٍ نبدأها، يسعدنا أن تشاركونا فرحتنا.'
+    },
+
+    venue: {
+      name: 'Rozana Garden — Al-Yasmine Palace',
+      nameAr: 'قاعة روزنة جاردن — قصر الياسمين',
+      city: 'القاهرة الجديدة، مصر',
+      cityEn: 'New Cairo, Egypt',
+      address: 'القاهرة الجديدة، مصر',
+      addressEn: 'New Cairo, Egypt',
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9+%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9+%D9%85%D8%B5%D8%B1',
+      coordinates: '30.0074, 31.4913'
+    },
+
+    media: {
+      coverImage: '/templates/rozana/hero-arch.jpg',
+      ogImage: '/images/og/rozana.jpg',
+      ogImageWidth: 768,
+      ogImageHeight: 1365,
+      ogImageAlt: 'دعوة زفاف طارق ونور — قالب روزنة | وِصال',
+      gallery: [
+        '/templates/rozana/hero-arch.jpg',
+        '/templates/rozana/venue.webp',
+        '/templates/rozana/wax-seal.jpg'
+      ],
+      music: '/audio/sage-garden.mp3'
+    },
+
+    closing: {
+      dua: 'بارك الله لهما وبارك عليهما وجمع بينهما في خير',
+      duaEn: 'May Allah bless their union in goodness and joy.',
+      signoff: 'شرّفتمونا بحضوركم وبهجتكم',
+      signoffEn: 'With all our love'
+    },
+
+    settings: {
+      showCountdown: true,
+      showLocation: true,
+      showRSVP: true,
+      showMusic: true,
+      showCalendar: true,
+      enableAnimations: true
+    },
+
+    theme: {
+      primaryAccent: '#96492f',
+      secondaryAccent: '#b7a06b',
+      bgMuted: '#ece6d8'
+    }
   }
 ];
 

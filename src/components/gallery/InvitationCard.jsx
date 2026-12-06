@@ -36,6 +36,8 @@ export function InvitationCard({ item }) {
         return '📷';
       case 'blanc':
         return '𓇢';
+      case 'rozana':
+        return '❀';
       case 'classic':
       case 'wax':
       default:

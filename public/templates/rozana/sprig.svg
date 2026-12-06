@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" fill="none">
+  <defs>
+    <linearGradient id="stem" x1="25" y1="200" x2="185" y2="25" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6c6b53"/>
+      <stop offset="60%" stop-color="#8b7d5e"/>
+      <stop offset="100%" stop-color="#9e8762"/>
+    </linearGradient>
+    <linearGradient id="leaf1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8b9474" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#687255" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="leaf2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b7a06b" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#8f7c4f" stop-opacity="0.68"/>
+    </linearGradient>
+    <radialGradient id="bud" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#d4967d"/>
+      <stop offset="60%" stop-color="#a8573c"/>
+      <stop offset="100%" stop-color="#7c3821"/>
+    </radialGradient>
+  </defs>
+  <!-- Main curving botanical stem -->
+  <path d="M36 196 C58 158, 92 122, 134 78 C156 54, 174 36, 192 22" stroke="url(#stem)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M84 134 C78 106, 84 78, 98 54" stroke="url(#stem)" stroke-width="1.5" stroke-linecap="round" opacity="0.85"/>
+  <path d="M114 100 C138 94, 162 84, 182 68" stroke="url(#stem)" stroke-width="1.4" stroke-linecap="round" opacity="0.82"/>
+  <path d="M62 162 C88 160, 114 152, 136 138" stroke="url(#stem)" stroke-width="1.4" stroke-linecap="round" opacity="0.78"/>
+
+  <!-- Watercolor Olive & Eucalyptus Leaves -->
+  <path d="M74 146 C50 132, 34 114, 30 98 C48 104, 68 120, 78 140 Z" fill="url(#leaf1)"/>
+  <path d="M85 130 C92 104, 108 82, 124 72 C120 92, 108 114, 90 132 Z" fill="url(#leaf2)"/>
+  <path d="M104 110 C82 96, 68 78, 66 60 C84 68, 100 86, 108 106 Z" fill="url(#leaf1)" opacity="0.88"/>
+  <path d="M128 84 C146 70, 170 62, 190 62 C178 78, 156 90, 132 90 Z" fill="url(#leaf1)" opacity="0.82"/>
+  <path d="M148 64 C138 44, 136 26, 144 12 C156 26, 162 44, 154 62 Z" fill="url(#leaf2)" opacity="0.86"/>
+  <path d="M168 44 C180 30, 196 20, 208 16 C202 32, 188 44, 172 48 Z" fill="url(#leaf1)" opacity="0.9"/>
+  <path d="M98 148 C118 142, 142 132, 158 122 C146 140, 124 154, 100 154 Z" fill="url(#leaf2)" opacity="0.82"/>
+  <path d="M56 168 C40 156, 26 142, 20 128 C36 134, 52 148, 60 164 Z" fill="url(#leaf2)" opacity="0.78"/>
+  <path d="M96 68 C86 52, 84 36, 90 22 C102 34, 106 50, 100 66 Z" fill="url(#leaf1)" opacity="0.85"/>
+
+  <!-- Delicate Terracotta Botanical Buds & Blossoms -->
+  <circle cx="136" cy="138" r="5.5" fill="url(#bud)" opacity="0.9"/>
+  <circle cx="145" cy="131" r="3.6" fill="url(#bud)" opacity="0.8"/>
+  <circle cx="184" cy="68" r="5.2" fill="url(#bud)" opacity="0.9"/>
+  <circle cx="98" cy="52" r="4.8" fill="url(#bud)" opacity="0.88"/>
+  <circle cx="106" cy="44" r="3.2" fill="url(#bud)" opacity="0.76"/>
+  <circle cx="164" cy="24" r="4.4" fill="url(#bud)" opacity="0.85"/>
+  <circle cx="72" cy="96" r="3.8" fill="url(#bud)" opacity="0.78"/>
+
+  <!-- Fine gold accent veins -->
+  <path d="M74 143 C58 128, 44 114, 35 103" stroke="#d5c194" stroke-width="0.7" opacity="0.6"/>
+  <path d="M130 86 C150 78, 168 72, 184 66" stroke="#d5c194" stroke-width="0.7" opacity="0.6"/>
+</svg>

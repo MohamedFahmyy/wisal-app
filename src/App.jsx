@@ -17,6 +17,7 @@ import PearlPage from './pages/PearlPage';
 import VeilPage from './pages/VeilPage';
 import SageGardenPage from './pages/SageGardenPage';
 import VelvetVoicePage from './pages/VelvetVoicePage';
+import RozanaPage from './pages/RozanaPage';
 import ResponsesDashboardPage from './pages/ResponsesDashboardPage';
 import GuestDashboardPage from './pages/GuestDashboardPage';
 import LinkGeneratorPage from './pages/LinkGeneratorPage';
@@ -63,7 +64,8 @@ function LayoutWrapper() {
     location.pathname === '/pearl' ||
     location.pathname === '/veil' ||
     location.pathname === '/sage-garden' ||
-    location.pathname === '/velvet-voice';
+    location.pathname === '/velvet-voice' ||
+    location.pathname === '/rozana';
 
   return (
     <div className="app-layout-container">
@@ -103,6 +105,8 @@ function LayoutWrapper() {
         <Route path="/invite/sage-garden" element={<SageGardenPage />} />
         <Route path="/velvet-voice" element={<VelvetVoicePage />} />
         <Route path="/invite/velvet-voice" element={<VelvetVoicePage />} />
+        <Route path="/rozana" element={<RozanaPage />} />
+        <Route path="/invite/rozana" element={<RozanaPage />} />
         <Route path="/invite/:slug" element={<InvitationPage />} />
         <Route path="/responses/:invitationId" element={<ResponsesDashboardPage />} />
         <Route path="/guests" element={<GuestDashboardPage />} />

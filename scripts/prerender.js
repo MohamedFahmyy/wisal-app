@@ -430,6 +430,16 @@ const staticPages = [
     url: 'https://wisal-app-six.vercel.app/velvet-voice'
   },
   {
+    path: 'rozana',
+    title: 'دعوة زفاف طارق & نور ❀ | قالب روزنة — وِصال',
+    description: 'دعوة زفاف فاخرة بالورق اليدوي الممزّق وختم الشمع الطيني، كشف الموعد بمسح الغبار، عدّاد شمعي، تقويم احفظ الموعد، وتأكيد الحضور ❀',
+    image: '/images/og/rozana.jpg',
+    imageWidth: 768,
+    imageHeight: 1365,
+    imageAlt: 'دعوة زفاف طارق ونور — قالب روزنة | وِصال',
+    url: 'https://wisal-app-six.vercel.app/rozana'
+  },
+  {
     path: 'guests',
     title: 'لوحة إدارة قائمة الضيوف وتأكيد الحضور — وِصال',
     description: 'متابعة حية لتأكيدات الحضور واعتذارات المعازيم، إجمالي الأفراد، ورسائل التهاني مع إمكانية مشاركتها ستوري وتصدير ملف Excel.',

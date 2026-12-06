@@ -1,0 +1,1835 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Tajawal:wght@300;400;500;700;800&display=swap');
+
+/* ==========================================================================
+   ROZANA (قالب روزنة) — Handmade Torn Paper, Terracotta Wax Seal & Botanical Arch
+   Wisal Digital Invitations (وِصال)
+   ========================================================================== */
+
+.rz-root {
+  --rz-page: #ece6d8;
+  --rz-page-deep: #e4dccb;
+  --rz-card: #f2ecdf;
+  --rz-field: #fbf8f0;
+  --rz-ink: #3f3b33;
+  --rz-soft: #6d665b;
+  --rz-muted: #8d8271;
+  --rz-rust: #96492f;
+  --rz-gold: #b7a06b;
+  --rz-wax: #bb8a70;
+  --rz-line: rgba(150, 73, 47, 0.34);
+  --cu: min(100vw, calc(100svh * 0.563));
+  --u: calc(var(--cu) / 100);
+
+  position: relative;
+  min-height: 100svh;
+  direction: rtl;
+  font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+  color: var(--rz-ink);
+  background-color: var(--rz-page);
+  background-image:
+    radial-gradient(rgba(150, 128, 98, 0.08) 1px, transparent 0),
+    radial-gradient(rgba(255, 252, 245, 0.45) 1px, transparent 0),
+    linear-gradient(180deg, #eee8db 0%, #e9e2d3 45%, #e6decd 100%);
+  background-size: 26px 26px, 19px 19px, 100% 100%;
+  background-position: 0 0, 11px 9px, 0 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.rz-root * {
+  box-sizing: border-box;
+}
+
+.rz-root img {
+  display: block;
+  max-width: 100%;
+}
+
+.rz-root button {
+  font-family: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+.rz-root.is-locked {
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   1. OPENING GATE (Wax Seal & Torn Handmade Paper Curtain)
+   ========================================================================== */
+.rz-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--rz-page-deep);
+  background-image:
+    radial-gradient(rgba(150, 128, 98, 0.1) 1px, transparent 0),
+    linear-gradient(160deg, #ede7d9 0%, #e3dac8 100%);
+  background-size: 24px 24px, 100% 100%;
+  cursor: pointer;
+  overflow: hidden;
+  transition: opacity 0.95s ease 0.55s, visibility 0s linear 1.5s;
+}
+
+.rz-gate.is-gone {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.rz-gate-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #ebe4d5;
+}
+
+@media (min-width: 760px) {
+  .rz-gate-stage {
+    width: var(--cu);
+    height: min(calc(var(--cu) / 0.563), 94svh);
+    border-radius: calc(var(--u) * 2.4);
+    box-shadow:
+      0 34px 90px rgba(84, 68, 48, 0.34),
+      0 8px 22px rgba(84, 68, 48, 0.18);
+  }
+}
+
+/* Preview hero arch glowing softly behind the torn halves as they part */
+.rz-gate-underlay {
+  position: absolute;
+  inset: 0;
+  background: var(--rz-page) url('/templates/rozana/hero-arch.jpg') top center / cover no-repeat;
+  opacity: 0.95;
+  transform: scale(1.04);
+  transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rz-gate.is-open .rz-gate-underlay {
+  transform: scale(1);
+}
+
+/* Torn Handmade Paper Halves */
+.rz-gate-half {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  background-color: #efe9dc;
+  background-image:
+    radial-gradient(rgba(160, 140, 110, 0.11) 1px, transparent 0),
+    radial-gradient(rgba(255, 253, 248, 0.55) 1px, transparent 0),
+    linear-gradient(180deg, #f3ede0 0%, #ebe4d5 100%);
+  background-size: 22px 22px, 15px 15px, 100% 100%;
+  transition: transform 1.25s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+  z-index: 2;
+}
+
+.rz-gate-half--top {
+  top: -6%;
+  height: 60%;
+  box-shadow: 0 14px 36px rgba(84, 68, 48, 0.22);
+}
+
+.rz-gate-half--top::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -24px;
+  height: 28px;
+  background: url('/templates/rozana/tear.svg') 50% 0 / 100% 100% no-repeat;
+  transform: scaleY(-1);
+  filter: drop-shadow(0 6px 8px rgba(84, 68, 48, 0.16));
+}
+
+.rz-gate-half--bottom {
+  bottom: -6%;
+  height: 54%;
+  box-shadow: 0 -10px 28px rgba(84, 68, 48, 0.12);
+}
+
+.rz-gate-half--bottom::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -24px;
+  height: 28px;
+  background: url('/templates/rozana/tear.svg') 50% 0 / 100% 100% no-repeat;
+}
+
+.rz-gate.is-open .rz-gate-half--top {
+  transform: translateY(-112%) rotate(-2deg);
+}
+
+.rz-gate.is-open .rz-gate-half--bottom {
+  transform: translateY(112%) rotate(2deg);
+}
+
+/* Delicate embossed double frame inside the gate paper */
+.rz-gate-frame {
+  position: absolute;
+  inset: calc(var(--u) * 4.5);
+  border: 1px solid rgba(183, 160, 107, 0.36);
+  border-radius: calc(var(--u) * 1.4);
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 0.45s ease;
+}
+
+.rz-gate.is-open .rz-gate-frame {
+  opacity: 0;
+}
+
+/* Botanical accents tucked on the paper gate */
+.rz-gate-sprig {
+  position: absolute;
+  width: calc(var(--u) * 34);
+  opacity: 0.52;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 0.5s ease, transform 0.9s ease;
+}
+
+.rz-gate-sprig--tl {
+  top: calc(var(--u) * -3);
+  left: calc(var(--u) * -4);
+  transform: rotate(15deg);
+}
+
+.rz-gate-sprig--br {
+  bottom: calc(var(--u) * -3);
+  right: calc(var(--u) * -4);
+  transform: rotate(195deg);
+}
+
+.rz-gate.is-open .rz-gate-sprig {
+  opacity: 0;
+}
+
+/* Gate Content Overlay */
+.rz-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  padding: 6svh 6vw max(3.6svh, env(safe-area-inset-bottom, 16px));
+  transition: opacity 0.45s ease, transform 0.6s ease;
+}
+
+.rz-gate.is-open .rz-cover {
+  opacity: 0;
+  transform: translateY(calc(var(--u) * -1.6));
+  pointer-events: none;
+}
+
+.rz-cover-top,
+.rz-cover-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rz-cover-top > *,
+.rz-cover-bottom > * {
+  animation: rz-rise 1s ease both;
+}
+
+.rz-cover-kick {
+  font-size: calc(var(--u) * 3.1);
+  font-weight: 500;
+  letter-spacing: calc(var(--u) * 0.16);
+  color: var(--rz-soft);
+}
+
+.rz-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 1.1);
+  margin-top: calc(var(--u) * 1.7);
+}
+
+.rz-rule--cover {
+  width: calc(var(--u) * 30);
+}
+
+.rz-rule--hero {
+  width: calc(var(--u) * 46);
+  margin: calc(var(--u) * 2.4) auto calc(var(--u) * 2.6);
+}
+
+.rz-rule--sheet {
+  width: 150px;
+  margin: 12px auto 20px;
+  gap: 8px;
+}
+
+.rz-rule span {
+  flex: 1;
+  height: 1px;
+  background: rgba(183, 160, 107, 0.78);
+}
+
+.rz-rule i {
+  width: 6px;
+  height: 6px;
+  background: var(--rz-gold);
+  transform: rotate(45deg);
+  display: block;
+}
+
+.rz-cover-poem {
+  font-family: 'Amiri', serif;
+  font-size: calc(var(--u) * 3.6);
+  color: var(--rz-rust);
+  margin-top: calc(var(--u) * 1.6);
+  animation-delay: 0.2s;
+}
+
+/* Central Interactive Wax Seal & Pulsing Halo */
+.rz-seal-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--u) * 34);
+  height: calc(var(--u) * 34);
+  margin: auto 0;
+}
+
+.rz-cover-halo {
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  border: 1px solid rgba(150, 73, 47, 0.36);
+  animation: rz-halo 2.6s ease-out infinite;
+  pointer-events: none;
+}
+
+.rz-cover-halo--2 {
+  animation-delay: 1.3s;
+}
+
+@keyframes rz-halo {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  35% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.48);
+  }
+}
+
+.rz-seal-trigger {
+  position: relative;
+  z-index: 2;
+  width: calc(var(--u) * 27);
+  height: calc(var(--u) * 27);
+  padding: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease;
+}
+
+.rz-seal-trigger:hover {
+  transform: scale(1.06);
+}
+
+.rz-seal-trigger:active {
+  transform: scale(0.94);
+}
+
+.rz-seal-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 12px 22px rgba(102, 52, 32, 0.28));
+  transition: transform 0.55s ease, opacity 0.55s ease;
+}
+
+.rz-gate.is-unsealing .rz-seal-trigger {
+  transform: scale(1.18) rotate(-14deg);
+  opacity: 0;
+}
+
+.rz-cover-names {
+  font-family: 'Aref Ruqaa', serif;
+  direction: rtl;
+  unicode-bidi: isolate;
+  font-size: calc(var(--u) * 6.8);
+  line-height: 1.45;
+  color: #3b372f;
+  animation-delay: 0.14s;
+}
+
+.rz-cover-btn {
+  margin-top: calc(var(--u) * 2.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--u) * 1.1);
+  padding: calc(var(--u) * 2.4) calc(var(--u) * 5.6);
+  border-radius: 999px;
+  background: rgba(252, 249, 242, 0.94);
+  border: 1px solid rgba(151, 134, 102, 0.48);
+  box-shadow: 0 10px 26px rgba(84, 68, 48, 0.22);
+  color: #55493a;
+  font-size: calc(var(--u) * 3.1);
+  font-weight: 600;
+  animation: rz-rise 1s 0.36s ease both, rz-pulse 2.3s 1.3s ease-in-out infinite;
+}
+
+.rz-cover-btn.is-loading {
+  animation: rz-rise 0.3s ease both;
+}
+
+.rz-cover-bar {
+  width: calc(var(--u) * 22);
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(63, 59, 51, 0.14);
+  overflow: hidden;
+}
+
+.rz-cover-bar > span {
+  display: block;
+  height: 100%;
+  width: 45%;
+  border-radius: 3px;
+  background: linear-gradient(270deg, var(--rz-gold), var(--rz-rust));
+  animation: rz-slide 1s ease-in-out infinite;
+}
+
+@keyframes rz-pulse {
+  50% {
+    transform: scale(1.045);
+  }
+}
+
+@keyframes rz-slide {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(240%);
+  }
+}
+
+@keyframes rz-rise {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--u) * 2));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   2. HERO SECTION (Botanical Garden Arch + Calligraphy Names)
+   ========================================================================== */
+.rz-hero {
+  --archw: min(100vw, 580px, calc(100svh * 0.56));
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: center;
+  padding: calc(var(--archw) * 1.12) 7vw calc(var(--u) * 10);
+  overflow: hidden;
+}
+
+.rz-hero-art {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--archw);
+  height: calc(var(--archw) * 1.72);
+  background: url('/templates/rozana/hero-arch.jpg') top center / 100% auto no-repeat;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 1) 56%,
+    rgba(0, 0, 0, 0.6) 72%,
+    rgba(0, 0, 0, 0) 92%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 1) 56%,
+    rgba(0, 0, 0, 0.6) 72%,
+    rgba(0, 0, 0, 0) 92%
+  );
+}
+
+/* Soft horizontal side blending on desktop so the arch illustration floats natively on parchment */
+@media (min-width: 600px) {
+  .rz-hero-art::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to right,
+      var(--rz-page) 0%,
+      transparent 10%,
+      transparent 90%,
+      var(--rz-page) 100%
+    );
+  }
+}
+
+.rz-hero-text {
+  position: relative;
+  z-index: 2;
+  max-width: 100%;
+}
+
+.rz-hero-guest {
+  display: inline-block;
+  margin-bottom: calc(var(--u) * 2);
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: rgba(252, 249, 242, 0.85);
+  border: 1px solid rgba(183, 160, 107, 0.55);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--rz-rust);
+}
+
+.rz-hero-name {
+  font-family: 'Aref Ruqaa', serif;
+  font-weight: 400;
+  font-size: clamp(46px, calc(var(--u) * 10.5), 76px);
+  line-height: 1.28;
+  color: #37332c;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.rz-hero-amp {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(28px, calc(var(--u) * 5.8), 44px);
+  line-height: 0.9;
+  color: var(--rz-rust);
+  margin: 4px 0;
+}
+
+.rz-hero-tag {
+  font-family: 'Amiri', serif;
+  font-size: clamp(19px, calc(var(--u) * 4.2), 26px);
+  color: var(--rz-rust);
+  margin-top: 6px;
+}
+
+.rz-hero-sprig {
+  position: absolute;
+  bottom: calc(var(--u) * 2);
+  left: calc(var(--u) * -3);
+  width: clamp(92px, calc(var(--u) * 26), 148px);
+  transform: rotate(14deg);
+  opacity: 0.86;
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: multiply;
+}
+
+@media (min-width: 760px) {
+  .rz-hero-sprig {
+    left: calc(50% - var(--archw) / 2 - 28px);
+  }
+}
+
+.rz-hero-scroll {
+  position: relative;
+  z-index: 2;
+  margin-top: 24px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: #5f5545;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 9px 22px 7px;
+  border-radius: 999px;
+  background: rgba(252, 249, 242, 0.84);
+  border: 1px solid rgba(151, 134, 102, 0.44);
+  box-shadow: 0 8px 20px rgba(84, 68, 48, 0.12);
+}
+
+.rz-hero-scroll svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: var(--rz-rust);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: rz-bob 1.7s ease-in-out infinite;
+}
+
+@keyframes rz-bob {
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+.rz-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.95s ease, transform 0.95s ease;
+}
+
+.rz-reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ==========================================================================
+   3. TORN HANDMADE PAPER SHEETS
+   ========================================================================== */
+.rz-wrap {
+  position: relative;
+  z-index: 4;
+  width: min(92vw, 560px);
+  margin: 0 auto;
+  padding: 24px 0 46px;
+}
+
+.rz-sheet {
+  position: relative;
+  background-color: var(--rz-card);
+  background-image:
+    radial-gradient(rgba(155, 136, 108, 0.08) 1px, transparent 0),
+    linear-gradient(180deg, #f4efe3 0%, #f1eadc 100%);
+  background-size: 20px 20px, 100% 100%;
+  margin: 54px 0;
+  padding: 40px 26px 36px;
+  text-align: center;
+  box-shadow: 0 16px 38px rgba(92, 78, 58, 0.15);
+}
+
+.rz-sheet::before,
+.rz-sheet::after {
+  content: '';
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  height: 28px;
+  background: url('/templates/rozana/tear.svg') 50% 0 / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.rz-sheet::before {
+  top: -26px;
+}
+
+.rz-sheet::after {
+  bottom: -26px;
+  transform: scaleY(-1);
+}
+
+.rz-sheet:nth-of-type(odd) {
+  --rot: 0.4deg;
+}
+
+.rz-sheet:nth-of-type(even) {
+  --rot: -0.35deg;
+}
+
+@media (min-width: 700px) {
+  .rz-sheet {
+    margin: 62px 0;
+    padding: 46px 40px 42px;
+  }
+}
+
+.rz-sheet-kick {
+  font-family: 'Aref Ruqaa', serif;
+  font-size: 24px;
+  color: #4a4438;
+  margin: 0;
+}
+
+.rz-sheet-sprig {
+  position: absolute;
+  top: -38px;
+  left: 2px;
+  width: 96px;
+  transform: rotate(-12deg);
+  opacity: 0.9;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+.rz-creveal {
+  opacity: 0;
+  transform: translateY(28px) rotate(var(--rot, 0deg));
+  transition: opacity 0.85s ease, transform 0.85s ease;
+}
+
+.rz-creveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) rotate(var(--rot, 0deg));
+}
+
+/* ==========================================================================
+   4. DUST SCRATCH-TO-REVEAL DATE SHEET
+   ========================================================================== */
+.rz-wipe {
+  position: relative;
+  margin: 6px auto 0;
+  width: 100%;
+  max-width: 340px;
+  min-height: 116px;
+  border-radius: 6px;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.rz-wipe-under {
+  position: relative;
+  z-index: 1;
+  padding: 22px 14px 24px;
+}
+
+.rz-wipe-date {
+  font-family: 'Aref Ruqaa', serif;
+  font-size: 26px;
+  line-height: 1.7;
+  color: var(--rz-ink);
+  margin: 0;
+}
+
+.rz-wipe-time {
+  font-size: 15.5px;
+  color: var(--rz-soft);
+  margin: 8px 0 0;
+}
+
+.rz-wipe-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  transition: opacity 0.7s ease;
+}
+
+.rz-wipe-canvas:active {
+  cursor: grabbing;
+}
+
+.rz-wipe.is-clear .rz-wipe-canvas {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rz-wipe-hint {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--rz-rust);
+  text-align: center;
+  pointer-events: none;
+  animation: rz-hintpulse 2.4s ease-in-out infinite;
+  transition: opacity 0.2s ease;
+}
+
+.rz-wipe-hint::after {
+  content: '↔';
+  display: block;
+  margin-top: 3px;
+  font-size: 16px;
+  opacity: 0.78;
+}
+
+@keyframes rz-hintpulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.rz-wipe.is-wiping .rz-wipe-hint,
+.rz-wipe.is-clear .rz-wipe-hint {
+  animation: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ==========================================================================
+   5. VERSE & FAMILIES SHEETS
+   ========================================================================== */
+.rz-verse-text {
+  font-family: 'Amiri', serif;
+  font-size: 22px;
+  line-height: 2.15;
+  color: #4a4438;
+  margin: 0;
+}
+
+.rz-verse-sub {
+  font-size: 16px;
+  line-height: 2.05;
+  color: var(--rz-soft);
+  margin: 14px 0 0;
+}
+
+.rz-fam-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin-bottom: 24px;
+}
+
+.rz-fam-col {
+  padding: 0 10px;
+}
+
+.rz-fam-col + .rz-fam-col {
+  border-inline-start: 1px solid rgba(183, 160, 107, 0.55);
+}
+
+.rz-fam-label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--rz-rust);
+  margin-bottom: 10px;
+}
+
+.rz-fam-name {
+  font-family: 'Aref Ruqaa', serif;
+  font-size: 18px;
+  line-height: 1.9;
+  color: var(--rz-ink);
+  margin: 0;
+}
+
+.rz-invitation-text {
+  font-size: 16px;
+  line-height: 2.05;
+  color: var(--rz-soft);
+  margin: 4px 0;
+}
+
+.rz-invitation-couple {
+  font-family: 'Aref Ruqaa', serif;
+  font-size: 23px;
+  color: var(--rz-ink);
+  margin: 8px 0 4px;
+}
+
+.rz-invitation-dua {
+  font-family: 'Amiri', serif;
+  font-size: 19px;
+  color: var(--rz-rust);
+  margin: 14px 0 0;
+  line-height: 2;
+}
+
+/* ==========================================================================
+   6. WAX-SEAL BLOB COUNTDOWN
+   ========================================================================== */
+.rz-countdown {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.rz-cd-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+
+.rz-cd-num {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff6ea;
+  text-shadow:
+    0 1px 1px rgba(80, 42, 24, 0.55),
+    0 -1px 1px rgba(255, 238, 224, 0.3);
+  background: radial-gradient(circle at 32% 27%, #d5a68e, #bb8a70 56%, #9e7057);
+  border-radius: 47% 53% 51% 49% / 51% 46% 54% 49%;
+  box-shadow:
+    inset 2px 3px 6px rgba(255, 235, 220, 0.5),
+    inset -3px -5px 9px rgba(96, 52, 30, 0.38),
+    0 7px 16px rgba(120, 70, 45, 0.28);
+}
+
+.rz-cd-cell:nth-child(2) .rz-cd-num {
+  border-radius: 52% 48% 47% 53% / 48% 53% 47% 52%;
+}
+
+.rz-cd-cell:nth-child(3) .rz-cd-num {
+  border-radius: 49% 51% 54% 46% / 53% 49% 51% 47%;
+}
+
+.rz-cd-cell:nth-child(4) .rz-cd-num {
+  border-radius: 53% 47% 49% 51% / 46% 52% 48% 54%;
+}
+
+.rz-cd-lbl {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--rz-muted);
+}
+
+.rz-arrived {
+  font-size: 20px;
+  color: var(--rz-rust);
+  font-weight: 700;
+  margin: 8px 0 0;
+}
+
+/* ==========================================================================
+   7. TIMELINE, VENUE & ETIQUETTE NOTES
+   ========================================================================== */
+.rz-timeline {
+  list-style: none;
+  max-width: 330px;
+  margin: 0 auto;
+  padding: 0;
+  padding-inline-start: 22px;
+  text-align: start;
+  border-inline-start: 1px solid rgba(183, 160, 107, 0.58);
+}
+
+.rz-timeline-item {
+  position: relative;
+  margin: 18px 0;
+}
+
+.rz-timeline-dot {
+  position: absolute;
+  inset-inline-start: -27.5px;
+  top: 7px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50% 46% 52% 48%;
+  background: radial-gradient(circle at 34% 30%, #d5a68e, #bb8a70 60%, #9e7057);
+  box-shadow: 0 0 0 3px var(--rz-card), 0 2px 5px rgba(120, 70, 45, 0.35);
+}
+
+.rz-timeline-time {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--rz-rust);
+}
+
+.rz-timeline-title {
+  display: block;
+  font-size: 16px;
+  color: var(--rz-ink);
+  margin-top: 2px;
+}
+
+.rz-when-date {
+  font-size: 15.5px;
+  color: var(--rz-soft);
+  margin: 0;
+}
+
+.rz-venue-photo {
+  max-width: 340px;
+  height: 196px;
+  margin: 16px auto 0;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(183, 160, 107, 0.55);
+  box-shadow:
+    inset 0 0 0 3px rgba(252, 249, 242, 0.72),
+    0 9px 22px rgba(92, 78, 58, 0.18);
+}
+
+.rz-venue-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rz-venue-name {
+  font-family: 'Aref Ruqaa', serif;
+  font-size: 25px;
+  color: var(--rz-ink);
+  margin: 16px 0 4px;
+}
+
+.rz-venue-addr {
+  font-size: 15px;
+  color: var(--rz-soft);
+  margin: 0;
+}
+
+.rz-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 11px 28px;
+  border-radius: 999px;
+  border: 1px solid rgba(150, 73, 47, 0.5);
+  background: rgba(255, 252, 244, 0.78);
+  color: var(--rz-rust);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.rz-pill-btn:hover {
+  background: rgba(255, 252, 244, 0.98);
+}
+
+.rz-pill-btn:active {
+  transform: scale(0.965);
+}
+
+.rz-notes-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rz-notes-item {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 15.5px;
+  line-height: 1.9;
+  color: var(--rz-soft);
+  margin: 10px 0;
+}
+
+.rz-notes-mark {
+  color: var(--rz-gold);
+}
+
+/* ==========================================================================
+   8. SAVE THE DATE TEAR-OFF CALENDAR
+   ========================================================================== */
+.rz-cal-section {
+  position: relative;
+  z-index: 5;
+  padding: 6px 18px 56px;
+}
+
+.rz-cal-title {
+  text-align: center;
+  font-family: 'Aref Ruqaa', serif;
+  font-size: 24px;
+  color: var(--rz-rust);
+  margin: 0 0 18px;
+  font-weight: 700;
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.5);
+}
+
+.rz-cal-card {
+  max-width: 266px;
+  margin: 0 auto;
+  background: var(--rz-card);
+  border: 1px solid var(--rz-line);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 20px 46px rgba(120, 90, 70, 0.16);
+}
+
+.rz-cal-top {
+  background: var(--rz-rust);
+  color: #fff6ea;
+  text-align: center;
+  padding: 14px 10px 11px;
+  font-weight: 800;
+  font-size: 16px;
+  position: relative;
+}
+
+.rz-cal-top::before,
+.rz-cal-top::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  width: 8px;
+  height: 15px;
+  border-radius: 4px;
+  background: #d7ccdf;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+}
+
+.rz-cal-top::before {
+  right: 32%;
+}
+
+.rz-cal-top::after {
+  left: 32%;
+}
+
+.rz-cal-body {
+  padding: 14px 10px 18px;
+  text-align: center;
+}
+
+.rz-cal-wd {
+  color: var(--rz-soft);
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 2px;
+}
+
+.rz-cal-day {
+  font-family: 'Aref Ruqaa', serif;
+  font-size: 62px;
+  line-height: 1.15;
+  color: var(--rz-rust);
+  font-weight: 700;
+}
+
+.rz-cal-time {
+  color: var(--rz-ink);
+  font-weight: 700;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.rz-cal-foot {
+  border-top: 1px dashed var(--rz-line);
+  padding: 12px 12px 15px;
+  text-align: center;
+}
+
+.rz-cal-cap {
+  color: var(--rz-soft);
+  font-size: 12px;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.rz-cal-btns {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.rz-cal-btns a,
+.rz-cal-btns button {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid var(--rz-rust);
+  color: var(--rz-rust);
+  background: transparent;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 12.5px;
+  border-radius: 999px;
+  padding: 7px 14px;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.rz-cal-btns a:hover,
+.rz-cal-btns button:hover {
+  background: rgba(150, 73, 47, 0.08);
+}
+
+.rz-cal-btns a:active,
+.rz-cal-btns button:active {
+  transform: scale(0.97);
+}
+
+/* ==========================================================================
+   9. RSVP CARD (Double Gold Frame, 3 Pills, Clay Stepper)
+   ========================================================================== */
+.rz-rsvp-section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px 44px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.rz-corner {
+  position: absolute;
+  top: -10px;
+  left: -14px;
+  width: 148px;
+  transform: rotate(-12deg);
+  opacity: 0.88;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.rz-corner--b {
+  top: auto;
+  left: auto;
+  bottom: -14px;
+  right: -18px;
+  transform: rotate(168deg);
+  width: 132px;
+}
+
+.rz-rsvp-head {
+  text-align: center;
+  margin-bottom: 22px;
+  position: relative;
+  z-index: 2;
+}
+
+.rz-rsvp-kick {
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  color: var(--rz-soft);
+  font-weight: 600;
+  margin: 0;
+}
+
+.rz-rsvp-names {
+  font-family: 'Aref Ruqaa', serif;
+  font-size: clamp(34px, 10vw, 46px);
+  line-height: 1.45;
+  color: #37332c;
+  margin: 2px 0;
+}
+
+.rz-rsvp-names em {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--rz-rust);
+  font-size: 0.72em;
+  margin: 0 6px;
+}
+
+.rz-rsvp-date {
+  font-family: 'Amiri', serif;
+  font-size: 17px;
+  color: var(--rz-rust);
+  margin: 2px 0 0;
+}
+
+.rz-rsvp-card {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 460px);
+  background-color: var(--rz-card);
+  background-image:
+    radial-gradient(rgba(155, 136, 108, 0.08) 1px, transparent 0),
+    linear-gradient(180deg, #f4efe3 0%, #f1eadc 100%);
+  background-size: 20px 20px, 100% 100%;
+  border: 1px solid var(--rz-line);
+  border-radius: 10px;
+  padding: 34px 24px 26px;
+  box-shadow: 0 22px 54px rgba(92, 78, 58, 0.2);
+  text-align: center;
+}
+
+.rz-rsvp-card::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(183, 160, 107, 0.5);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.rz-orn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.rz-orn i {
+  flex: 0 1 60px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--rz-rust));
+}
+
+.rz-orn i:last-child {
+  transform: scaleX(-1);
+}
+
+.rz-orn b {
+  font-weight: 400;
+  font-size: 18px;
+  color: var(--rz-rust);
+}
+
+.rz-rsvp-card h2 {
+  font-family: 'Aref Ruqaa', serif;
+  font-size: 29px;
+  font-weight: 700;
+  color: var(--rz-ink);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.rz-rsvp-sub {
+  color: var(--rz-soft);
+  font-size: 14.5px;
+  margin: 4px 0 6px;
+}
+
+.rz-rsvp-deadline {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(150, 73, 47, 0.09);
+  color: var(--rz-rust);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.rz-field {
+  margin-top: 18px;
+  text-align: start;
+}
+
+.rz-field-lbl {
+  display: block;
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--rz-ink);
+  margin-bottom: 7px;
+}
+
+.rz-field-lbl small {
+  font-weight: 500;
+  color: var(--rz-muted);
+  font-size: 12px;
+  margin-inline-start: 6px;
+}
+
+.rz-char-count {
+  float: inline-end;
+  font-size: 11.5px;
+  color: var(--rz-muted);
+  font-weight: 500;
+}
+
+.rz-input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1.5px solid var(--rz-line);
+  border-radius: 12px;
+  background: var(--rz-field);
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--rz-ink);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.rz-input::placeholder {
+  color: var(--rz-soft);
+  opacity: 0.72;
+}
+
+.rz-input:focus {
+  outline: 0;
+  border-color: var(--rz-rust);
+  box-shadow: 0 0 0 4px rgba(150, 73, 47, 0.12);
+}
+
+.rz-input.is-invalid {
+  border-color: #c2412d;
+  box-shadow: 0 0 0 4px rgba(194, 65, 45, 0.1);
+}
+
+textarea.rz-input {
+  resize: none;
+  line-height: 1.8;
+  min-height: 88px;
+}
+
+.rz-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.rz-pill {
+  padding: 13px 6px 11px;
+  border: 1.5px solid var(--rz-line);
+  border-radius: 14px;
+  background: var(--rz-field);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--rz-ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+
+.rz-pill span {
+  font-size: 21px;
+  line-height: 1.1;
+}
+
+.rz-pill:active {
+  transform: scale(0.96);
+}
+
+.rz-pill.is-active {
+  background: var(--rz-rust);
+  color: #fff6ea;
+  border-color: var(--rz-rust);
+  box-shadow: 0 12px 24px -14px rgba(150, 73, 47, 0.9);
+}
+
+.rz-companions {
+  transition: opacity 0.25s ease, max-height 0.35s ease, margin 0.35s ease;
+  max-height: 160px;
+  overflow: hidden;
+}
+
+.rz-companions.is-off {
+  opacity: 0;
+  max-height: 0;
+  margin-top: 0;
+  pointer-events: none;
+}
+
+.rz-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 6px 0 2px;
+}
+
+.rz-step button {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid var(--rz-line);
+  background: var(--rz-field);
+  font-size: 22px;
+  line-height: 1;
+  color: var(--rz-ink);
+  display: grid;
+  place-items: center;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.rz-step button:active {
+  transform: scale(0.92);
+}
+
+.rz-step button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.rz-step output {
+  min-width: 62px;
+  height: 62px;
+  padding: 0 6px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  font-weight: 800;
+  color: #fff6ea;
+  background: radial-gradient(circle at 32% 27%, #d5a68e, #bb8a70 56%, #9e7057);
+  border-radius: 47% 53% 51% 49% / 51% 46% 54% 49%;
+  box-shadow:
+    inset 2px 3px 6px rgba(255, 235, 220, 0.5),
+    inset -3px -5px 9px rgba(96, 52, 30, 0.38),
+    0 7px 16px rgba(120, 70, 45, 0.3);
+  text-shadow: 0 1px 1px rgba(80, 42, 24, 0.55);
+}
+
+.rz-step output.is-bump {
+  animation: rz-bump 0.3s ease;
+}
+
+@keyframes rz-bump {
+  50% {
+    transform: scale(1.14);
+  }
+}
+
+.rz-send-btn {
+  width: 100%;
+  margin-top: 22px;
+  padding: 14px;
+  border-radius: 999px;
+  background: var(--rz-rust);
+  color: #fff6ea;
+  font-weight: 800;
+  font-size: 16.5px;
+  box-shadow: 0 14px 28px -14px rgba(150, 73, 47, 0.95);
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.rz-send-btn:active {
+  transform: scale(0.975);
+}
+
+.rz-send-btn:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+.rz-note {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  color: var(--rz-muted);
+  text-align: center;
+}
+
+.rz-error {
+  margin: 10px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #b3392a;
+  background: rgba(179, 57, 42, 0.08);
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+
+.rz-done {
+  padding: 10px 4px 6px;
+  animation: rz-rise 0.6s ease both;
+}
+
+.rz-done-seal {
+  width: 96px;
+  margin: 6px auto 6px;
+  transform: rotate(-8deg);
+  mix-blend-mode: multiply;
+}
+
+.rz-done-name {
+  font-weight: 800;
+  color: var(--rz-rust);
+  font-size: 17px;
+  margin: 4px 0 0;
+}
+
+.rz-done-meta {
+  color: var(--rz-soft);
+  font-size: 14.5px;
+  margin: 8px 0 0;
+  line-height: 1.9;
+}
+
+.rz-done-line {
+  font-family: 'Amiri', serif;
+  font-size: 19px;
+  color: var(--rz-rust);
+  margin: 14px 0 0;
+}
+
+.rz-done-edit {
+  margin-top: 20px;
+  padding: 10px 26px;
+  border-radius: 999px;
+  border: 1.5px solid var(--rz-line);
+  background: var(--rz-field);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--rz-ink);
+}
+
+/* ==========================================================================
+   10. WISHES WALL, CLOSING SHEET & WISAL FOOTER
+   ========================================================================== */
+.rz-wishes {
+  max-height: 420px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px 2px;
+  text-align: start;
+}
+
+.rz-wish {
+  background: rgba(255, 252, 244, 0.84);
+  border: 1px solid rgba(183, 160, 107, 0.5);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.rz-wish-text {
+  font-size: 15.5px;
+  line-height: 1.95;
+  color: var(--rz-ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+}
+
+.rz-wish-name {
+  display: block;
+  margin-top: 8px;
+  font-family: 'Aref Ruqaa', serif;
+  font-size: 17px;
+  color: var(--rz-rust);
+}
+
+.rz-wishes-empty {
+  font-size: 15px;
+  color: var(--rz-soft);
+  line-height: 2;
+  margin: 0;
+}
+
+.rz-closing-note {
+  font-family: 'Amiri', serif;
+  font-size: 22px;
+  color: #4a4438;
+  margin: 0;
+}
+
+.rz-closing-hashtag {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--rz-rust);
+  margin: 10px 0 0;
+}
+
+.rz-closing-seal {
+  width: 86px;
+  margin: 20px auto 0;
+  transform: rotate(-8deg);
+  mix-blend-mode: multiply;
+}
+
+.rz-inv-footer {
+  direction: rtl;
+  text-align: center;
+  padding: 28px 16px 36px;
+  margin: 14px auto 0;
+  color: #5b4631;
+  border-top: 1px solid rgba(183, 160, 107, 0.45);
+  background: rgba(255, 250, 241, 0.72);
+}
+
+.rz-inv-footer-text {
+  font-size: 15px;
+  line-height: 2;
+}
+
+.rz-inv-footer-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.rz-inv-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--rz-rust);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(255, 252, 244, 0.9);
+  border: 1px solid rgba(150, 73, 47, 0.3);
+}
+
+.rz-inv-footer a:hover {
+  background: #fff;
+}
+
+/* ==========================================================================
+   11. FLOATING PETALS, MUSIC BUTTON & MOBILE SCROLL CUE
+   ========================================================================== */
+.rz-petals {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  overflow: hidden;
+}
+
+.rz-petal {
+  position: absolute;
+  top: -5vh;
+  animation: rz-fall linear infinite;
+  opacity: 0.78;
+}
+
+@keyframes rz-fall {
+  to {
+    transform: translateY(112vh) translateX(-9vw) rotate(320deg);
+  }
+}
+
+.rz-burst-petal {
+  position: absolute;
+  top: -5vh;
+  pointer-events: none;
+  z-index: 6;
+  animation: rz-burst-fall linear forwards;
+}
+
+@keyframes rz-burst-fall {
+  to {
+    transform: translateY(112vh) translateX(-9vw) rotate(320deg);
+    opacity: 0.15;
+  }
+}
+
+.rz-music-btn {
+  position: fixed;
+  inset-inline-start: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 90;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(252, 249, 242, 0.94);
+  border: 1px solid rgba(150, 73, 47, 0.28);
+  box-shadow: 0 8px 22px rgba(84, 68, 48, 0.22);
+  font-size: 21px;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.rz-music-btn:active {
+  transform: scale(0.93);
+}
+
+.rz-music-btn.is-playing {
+  animation: rz-music-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes rz-music-pulse {
+  50% {
+    box-shadow: 0 8px 24px rgba(150, 73, 47, 0.34), 0 0 0 6px rgba(150, 73, 47, 0.1);
+  }
+}
+
+.rz-scroll-cue {
+  position: fixed;
+  inset-inline-end: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 65;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 116px;
+  padding: 8px 13px 6px;
+  border: 1px solid var(--rz-line);
+  border-radius: 999px;
+  background: rgba(252, 249, 242, 0.94);
+  box-shadow: 0 8px 22px rgba(84, 68, 48, 0.22);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #5f5545;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.rz-scroll-cue svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--rz-rust);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: rz-bob 1.45s ease-in-out infinite;
+}
+
+.rz-scroll-cue.is-hidden {
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+}
+
+@media (min-width: 760px) {
+  .rz-scroll-cue {
+    display: none;
+  }
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  .rz-cover-top > *,
+  .rz-cover-bottom > *,
+  .rz-cover-btn,
+  .rz-cover-halo,
+  .rz-cover-bar > span,
+  .rz-hero-scroll svg,
+  .rz-petal,
+  .rz-burst-petal,
+  .rz-music-btn,
+  .rz-scroll-cue svg {
+    animation: none !important;
+  }
+
+  .rz-creveal,
+  .rz-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
