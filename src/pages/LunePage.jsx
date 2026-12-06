@@ -47,8 +47,8 @@ export default function LunePage({ invitation: propInvitation }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef(null);
 
-  // Countdown State: 21 August 2027, 20:00 (UTC+3 Egypt Summer Time)
-  const targetDate = useRef(new Date('2027-08-21T20:00:00+03:00').getTime());
+  // Countdown State: 28 January 2027, 20:00 (UTC+2 Egypt Winter Time)
+  const targetDate = useRef(new Date('2027-01-28T20:00:00+02:00').getTime());
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
 
   // RSVP Form State
@@ -273,10 +273,10 @@ export default function LunePage({ invitation: propInvitation }) {
 
       const msg = isArabic
         ? isYes
-          ? `${guestName}، مستنيينك يوم ٢١ أغسطس. اتسجل حضور ${Number(formData.guestCount)} فرد 🤍.`
+          ? `${guestName}، مستنيينك يوم ٢٨ يناير. اتسجل حضور ${Number(formData.guestCount)} فرد 🤍.`
           : `${guestName}، هتوحشنا، وشكرًا على كلامك الحلو 🤍.`
         : isYes
-          ? `${guestName}, see you on 21 August. Party of ${Number(formData.guestCount)} 🤍.`
+          ? `${guestName}, see you on 28 January. Party of ${Number(formData.guestCount)} 🤍.`
           : `${guestName}, you will be missed. Thank you for your kind words 🤍.`;
 
       setThanksMsg(msg);
@@ -393,7 +393,7 @@ export default function LunePage({ invitation: propInvitation }) {
               )}
             </h1>
 
-            <p className="lune-when">{isArabic ? '٢١ أغسطس ٢٠٢٧' : '21.08.2027'}</p>
+            <p className="lune-when">{isArabic ? '٢٨ يناير ٢٠٢٧' : '28.01.2027'}</p>
             <span className="lune-scroll" aria-hidden="true" />
           </div>
         </section>
@@ -401,9 +401,9 @@ export default function LunePage({ invitation: propInvitation }) {
         {/* Date Section */}
         <section className="lune-wrap lune-reveal lune-out" style={{ paddingTop: '12px' }}>
           <div className="lune-date">
-            <span>{isArabic ? 'السبت' : 'Sat'}</span>
-            <b>21</b>
-            <span>{isArabic ? 'أغسطس' : 'AUG 2027'}</span>
+            <span>{isArabic ? 'الخميس' : 'Thu'}</span>
+            <b>28</b>
+            <span>{isArabic ? 'يناير' : 'JAN 2027'}</span>
           </div>
           <p>{isArabic ? 'ليلة البدر، ٨:٠٠ مساءً' : 'On the night of the full moon, 8:00 PM'}</p>
           <svg className="lune-rule" viewBox="0 0 120 14" aria-hidden="true">
@@ -479,7 +479,7 @@ export default function LunePage({ invitation: propInvitation }) {
 
               <a
                 className="lune-btn"
-                href={`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`${groomEn} & ${brideEn} · Wedding`)}&dates=20270821T170000Z%2F20270821T220000Z&location=${encodeURIComponent(isArabic ? 'تراس القمر، العلمين الجديدة، الساحل الشمالي' : 'Moonlight Terrace, New Alamein, North Coast')}`}
+                href={`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`${groomEn} & ${brideEn} · Wedding`)}&dates=20270128T180000Z%2F20270128T230000Z&location=${encodeURIComponent(isArabic ? 'تراس القمر، العلمين الجديدة، الساحل الشمالي' : 'Moonlight Terrace, New Alamein, North Coast')}`}
                 target="_blank"
                 rel="noopener noreferrer"
               >

@@ -23,8 +23,8 @@ export default function SageGardenPage() {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef(null);
 
-  // Live Countdown (Friday, 15 January 2027 at 18:00 Cairo time UTC+2)
-  const targetDate = useRef(new Date('2027-01-15T18:00:00+02:00').getTime());
+  // Live Countdown (Thursday, 28 January 2027 at 18:00 Cairo time UTC+2)
+  const targetDate = useRef(new Date('2027-01-28T18:00:00+02:00').getTime());
   const [timeLeft, setTimeLeft] = useState({ d: '00', h: '00', m: '00', s: '00' });
 
   // RSVP Form State
@@ -471,7 +471,7 @@ export default function SageGardenPage() {
   // Calendar Link
   const calendarTitle = isArabic ? 'زفاف يوسف وأميرة' : 'Yusuf & Amira Wedding';
   const calendarDesc = isArabic ? 'حفل زفاف يوسف وأميرة في قاعة روز جاردن' : 'Wedding ceremony of Yusuf & Amira at Rose Garden Hall';
-  const calendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(calendarTitle)}&dates=20270115T160000Z/20270115T220000Z&details=${encodeURIComponent(calendarDesc)}&location=${encodeURIComponent('Rose Garden Hall, New Cairo, Egypt')}`;
+  const calendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(calendarTitle)}&dates=20270128T160000Z/20270128T220000Z&details=${encodeURIComponent(calendarDesc)}&location=${encodeURIComponent('Rose Garden Hall, New Cairo, Egypt')}`;
 
   return (
     <div className="sage-garden-wrapper" dir={isArabic ? 'rtl' : 'ltr'} lang={lang}>
@@ -638,7 +638,7 @@ export default function SageGardenPage() {
               <path d="M14 0H222A14 14 0 0 0 236 14V302A14 14 0 0 0 222 316H14A14 14 0 0 0 0 302V14A14 14 0 0 0 14 0Z" fill="none" stroke="#6a5a52" strokeWidth="1.3" vectorEffect="non-scaling-stroke" />
             </svg>
             <div className="dc-in">
-              <span className="dd fit1">15</span>
+              <span className="dd fit1">28</span>
               <span className="mm fit1">{isArabic ? 'يناير' : 'JANUARY'}</span>
               <span className="yy fit1">2027</span>
             </div>
@@ -1274,7 +1274,7 @@ export default function SageGardenPage() {
           <span className="nm fit1">{isArabic ? 'أميرة' : 'Amira'}</span>
         </div>
         <div className="foot reveal d3">
-          <span>{isArabic ? '15 يناير 2027' : '15 January 2027'}</span>
+          <span>{isArabic ? '28 يناير 2027' : '28 January 2027'}</span>
         </div>
       </section>
       </main>

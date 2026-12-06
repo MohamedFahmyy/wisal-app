@@ -102,7 +102,7 @@ export function HeroSection() {
               <h2 className="card-couple-names">
                 محمد <i>&</i> سلمى
               </h2>
-              <span className="card-event-date">30 • 11 • 2026</span>
+              <span className="card-event-date">28 • 01 • 2027</span>
               <div className="card-hairline-rule" />
               <p className="card-short-note">يشرفنا حضوركم ومشاركتنا أسعد اللحظات</p>
 
@@ -116,7 +116,7 @@ export function HeroSection() {
 
             {/* Revealed inner details */}
             <div className="hero-card-interior">
-              <span className="inner-date">الإثنين، 30 نوفمبر 2026 — 7:00 مساءً</span>
+              <span className="inner-date">الخميس، 28 يناير 2027 — 7:00 مساءً</span>
               <span className="inner-venue">📍 Joya Banquet Hall — القاهرة</span>
               <div className="inner-countdown">
                 <span>16 <small>يوم</small></span>

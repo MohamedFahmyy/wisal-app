@@ -20,15 +20,15 @@ const ROZANA_DATA = {
   slug: 'rozana',
   groom: 'طارق',
   bride: 'نور',
-  dateIso: '2027-01-29T19:00:00+02:00',
-  dateText: 'يوم الجمعة، ٢٩ يناير ٢٠٢٧',
-  shortDateText: 'الجمعة ٢٩ يناير ٢٠٢٧',
+  dateIso: '2027-01-28T19:00:00+02:00',
+  dateText: 'يوم الخميس، ٢٨ يناير ٢٠٢٧',
+  shortDateText: 'الخميس ٢٨ يناير ٢٠٢٧',
   calMonthYear: 'يناير ٢٠٢٧',
-  calWeekday: 'الجمعة',
-  calDay: '٢٩',
+  calWeekday: 'الخميس',
+  calDay: '٢٨',
   timeText: 'يبدأ الحفل الساعة ٧:٠٠ مساءً',
   calTimeText: 'يبدأ الحفل ٧:٠٠ مساءً',
-  rsvpDeadline: 'يرجى التأكيد قبل ٢٢ يناير ٢٠٢٧',
+  rsvpDeadline: 'يرجى التأكيد قبل ٢٠ يناير ٢٠٢٧',
   heroSub: 'وهنا تبدأ الحكاية',
   verse:
     'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً',
@@ -479,7 +479,7 @@ export default function RozanaPage() {
     return (
       'https://calendar.google.com/calendar/render?action=TEMPLATE' +
       `&text=${encodeURIComponent(title)}` +
-      '&dates=20270129T190000%2F20270130T010000&ctz=Africa%2FCairo' +
+      '&dates=20270128T190000%2F20270129T010000&ctz=Africa%2FCairo' +
       `&location=${encodeURIComponent(location)}` +
       `&details=${encodeURIComponent('نتشرّف بدعوتكم لحضور حفل الزفاف — منصة وِصال')}`
     );
@@ -509,7 +509,7 @@ export default function RozanaPage() {
       'CALSCALE:GREGORIAN',
       'METHOD:PUBLISH',
       'BEGIN:VEVENT',
-      'UID:wisal-rozana-20270129@wisal.app',
+      'UID:wisal-rozana-20270128@wisal.app',
       `DTSTAMP:${utcDate(new Date())}`,
       `DTSTART:${utcDate(start)}`,
       `DTEND:${utcDate(end)}`,

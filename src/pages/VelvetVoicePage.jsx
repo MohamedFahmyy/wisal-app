@@ -440,10 +440,10 @@ export default function VelvetVoicePage() {
 
               <div className="vv-datetime-row">
                 <div className="vv-dt-col">
-                  <span>الجمعة</span>
+                  <span>الخميس</span>
                 </div>
                 <div className="vv-dt-col center">
-                  <span className="vv-dt-daynum">١٥</span>
+                  <span className="vv-dt-daynum">٢٨</span>
                   <span className="vv-dt-sub">يناير ٢٠٢٧</span>
                 </div>
                 <div className="vv-dt-col">

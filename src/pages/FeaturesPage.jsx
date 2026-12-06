@@ -39,7 +39,7 @@ export default function FeaturesPage() {
   const sampleInvite = {
     slug: 'demo-feature',
     people: { firstPerson: 'محمد', secondPerson: 'سلمى' },
-    event: { title: 'حفل زفاف العمر', date: '2026-11-30', time: '19:00' },
+    event: { title: 'حفل زفاف العمر', date: '2027-01-28', time: '19:00' },
     venue: { name: 'قاعة جويا', address: 'القاهرة، مصر', mapUrl: 'https://maps.google.com' }
   };
 
@@ -107,7 +107,7 @@ export default function FeaturesPage() {
               <div className="interactive-demo-widget">
                 <span className="widget-label">معاينة تفاعلية حية للعداد:</span>
                 <CountdownSection
-                  eventDate="2026-11-30"
+                  eventDate="2027-01-28"
                   eventTime="19:00"
                   timezone="Africa/Cairo"
                   t={translations.ar}

@@ -7,7 +7,7 @@ import { getEventEpochMs } from '../hooks/useCountdown.js';
 export function createICSContent(invitation) {
   if (!invitation) return '';
   const eventTime = invitation.event?.time || '19:00';
-  const eventDate = invitation.event?.date || '2026-11-30';
+  const eventDate = invitation.event?.date || '2027-01-28';
   const timezone = invitation.event?.timezone || 'Africa/Cairo';
 
   const startMs = getEventEpochMs(eventDate, eventTime, timezone);

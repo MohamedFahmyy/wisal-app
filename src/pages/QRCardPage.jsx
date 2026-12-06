@@ -27,7 +27,7 @@ export default function QRCardPage() {
 
   const [activeTheme, setActiveTheme] = useState('classic'); // 'classic', 'garden', 'midnight', 'katbketab'
   const [coupleNames, setCoupleNames] = useState('مازن & فريدة');
-  const [eventDate, setEventDate] = useState('الخميس، 14 يناير 2027');
+  const [eventDate, setEventDate] = useState('الخميس، 28 يناير 2027');
   const [venueName, setVenueName] = useState('قاعة الياسمين الملكية — القاهرة');
 
   // Admin access state: only enabled via ?admin=1 or saved admin session

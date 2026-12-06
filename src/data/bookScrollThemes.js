@@ -24,13 +24,13 @@ export const BOOK_SCROLL_THEMES = {
     },
     inviteLine: 'يسعدنا ويشرفنا دعوتكم لمشاركتنا فرحة العمر في حفل زفافنا',
     wedding: {
-      datetime: '2027-02-12T19:30:00+02:00',
-      dow: 'الجمعة',
-      day: '١٢',
-      month: 'فبراير',
+      datetime: '2027-01-28T19:30:00+02:00',
+      dow: 'الخميس',
+      day: '٢٨',
+      month: 'يناير',
       year: '٢٠٢٧',
       timeLabel: 'تبدأ الزفّة الساعة ٧:٣٠ مساءً',
-      seeYou: 'ننتظركم بكل حب يوم الجمعة، ١٢ فبراير ٢٠٢٧'
+      seeYou: 'ننتظركم بكل حب يوم الخميس، ٢٨ يناير ٢٠٢٧'
     },
     heroPhoto: '/img/rosearch/arch-pink-roses.webp',
     music: '/audio/veil.mp3',
@@ -40,7 +40,7 @@ export const BOOK_SCROLL_THEMES = {
       {
         name: 'عقد القران',
         icon: 'rings',
-        date: 'الأربعاء ١٠ فبراير',
+        date: 'الخميس ٢٨ يناير',
         time: '٥:٠٠ مساءً',
         place: 'مسجد الشرطة — التجمع الخامس',
         dress: 'أبيض وكريمي هادئ',
@@ -49,7 +49,7 @@ export const BOOK_SCROLL_THEMES = {
       {
         name: 'ليلة الحنّة',
         icon: 'henna',
-        date: 'الخميس ١١ فبراير',
+        date: 'الخميس ٢٨ يناير',
         time: '٦:٠٠ مساءً',
         place: 'حديقة فيلا شوقي',
         dress: 'وردي ناعم وزهري',
@@ -58,7 +58,7 @@ export const BOOK_SCROLL_THEMES = {
       {
         name: 'استقبال الضيوف',
         icon: 'music',
-        date: 'الجمعة ١٢ فبراير',
+        date: 'الخميس ٢٨ يناير',
         time: '٧:٠٠ مساءً',
         place: 'قاعة الورد — نايل ريتز كارلتون',
         dress: 'أزياء السهرة الرسمية',
@@ -67,7 +67,7 @@ export const BOOK_SCROLL_THEMES = {
       {
         name: 'الزفّة وحفل الزفاف',
         icon: 'celebrate',
-        date: 'الجمعة ١٢ فبراير',
+        date: 'الخميس ٢٨ يناير',
         time: '٨:٣٠ مساءً',
         place: 'القاعة الكبرى — نايل ريتز كارلتون',
         dress: 'وردي داكن وذهبي',
@@ -82,7 +82,7 @@ export const BOOK_SCROLL_THEMES = {
     ],
     reception: {
       title: 'حفل العشاء والزفاف',
-      when: 'الجمعة، ١٢ فبراير ٢٠٢٧',
+      when: 'الخميس، ٢٨ يناير ٢٠٢٧',
       where: 'من الساعة ٧:٣٠ مساءً · القاعة الكبرى — فندق نايل ريتز كارلتون، القاهرة',
       dress: 'أزياء رسمية بألوان هادئة'
     },
@@ -111,13 +111,13 @@ export const BOOK_SCROLL_THEMES = {
     },
     inviteLine: 'يتشرفان بدعوتكم لحضور حفل زفافهما الملكي ومشاركتهما بهجة الليلة',
     wedding: {
-      datetime: '2027-02-26T20:00:00+02:00',
-      dow: 'الجمعة',
-      day: '٢٦',
-      month: 'فبراير',
+      datetime: '2027-01-28T20:00:00+02:00',
+      dow: 'الخميس',
+      day: '٢٨',
+      month: 'يناير',
       year: '٢٠٢٧',
       timeLabel: 'مراسم الزفاف الساعة ٨:٠٠ مساءً',
-      seeYou: 'نراكم على خير يوم الجمعة، ٢٦ فبراير ٢٠٢٧'
+      seeYou: 'نراكم على خير يوم الخميس، ٢٨ يناير ٢٠٢٧'
     },
     heroPhoto: '/img/ivory/arcade.jpg',
     music: '/audio/pearl.mp3',
@@ -127,7 +127,7 @@ export const BOOK_SCROLL_THEMES = {
       {
         name: 'كتب الكتاب',
         icon: 'rings',
-        date: 'الأربعاء ٢٤ فبراير',
+        date: 'الخميس ٢٨ يناير',
         time: '٤:٣٠ مساءً',
         place: 'مسجد محمد علي — القلعة',
         dress: 'كريمي وذهبي تقليدي',
@@ -136,7 +136,7 @@ export const BOOK_SCROLL_THEMES = {
       {
         name: 'ليلة الحنّة التراثية',
         icon: 'henna',
-        date: 'الخميس ٢٥ فبراير',
+        date: 'الخميس ٢٨ يناير',
         time: '٦:٣٠ مساءً',
         place: 'ساحة قصر البدري',
         dress: 'ألوان دافئة وزعفراني',
@@ -145,7 +145,7 @@ export const BOOK_SCROLL_THEMES = {
       {
         name: 'الزفّة الملكية',
         icon: 'celebrate',
-        date: 'الجمعة ٢٦ فبراير',
+        date: 'الخميس ٢٨ يناير',
         time: '٨:٠٠ مساءً',
         place: 'حدائق قصر محمد علي — المنيل',
         dress: 'قرمزي وذهبي ملكي',
@@ -154,7 +154,7 @@ export const BOOK_SCROLL_THEMES = {
       {
         name: 'العشاء والاحتفال',
         icon: 'dinner',
-        date: 'الجمعة ٢٦ فبراير',
+        date: 'الخميس ٢٨ يناير',
         time: '٩:٣٠ مساءً',
         place: 'القاعة الذهبية — قصر المنيل',
         dress: 'سهرة رسمية',
@@ -169,7 +169,7 @@ export const BOOK_SCROLL_THEMES = {
     ],
     reception: {
       title: 'حفل الاستقبال الملكي',
-      when: 'الجمعة، ٢٦ فبراير ٢٠٢٧',
+      when: 'الخميس، ٢٨ يناير ٢٠٢٧',
       where: 'من الساعة ٨:٠٠ مساءً · حدائق وقاعات قصر محمد علي — المنيل، القاهرة',
       dress: 'أزياء رسمية · لمسات ذهبية'
     },
@@ -198,13 +198,13 @@ export const BOOK_SCROLL_THEMES = {
     },
     inviteLine: 'تحت ضوء النجوم، يسعدنا دعوتكم لمشاركتنا ليلة زفافنا الساحرة',
     wedding: {
-      datetime: '2027-03-05T20:30:00+02:00',
-      dow: 'الجمعة',
-      day: '٠٥',
-      month: 'مارس',
+      datetime: '2027-01-28T20:30:00+02:00',
+      dow: 'الخميس',
+      day: '٢٨',
+      month: 'يناير',
       year: '٢٠٢٧',
       timeLabel: 'تبدأ الأمسية الساعة ٨:٣٠ مساءً',
-      seeYou: 'موعدنا تحت النجوم يوم الجمعة، ٥ مارس ٢٠٢٧'
+      seeYou: 'موعدنا تحت النجوم يوم الخميس، ٢٨ يناير ٢٠٢٧'
     },
     heroPhoto: '/img/lune/gate.jpg',
     music: '/audio/velvet-voice.mp3',
@@ -214,7 +214,7 @@ export const BOOK_SCROLL_THEMES = {
       {
         name: 'عقد القران',
         icon: 'rings',
-        date: 'الخميس ٤ مارس',
+        date: 'الخميس ٢٨ يناير',
         time: '٦:٠٠ مساءً',
         place: 'قاعة اللؤلؤة — سانت ريجيس',
         dress: 'كحلي وأبيض أنيق',
@@ -223,7 +223,7 @@ export const BOOK_SCROLL_THEMES = {
       {
         name: 'أمسية الترحيب',
         icon: 'music',
-        date: 'الخميس ٤ مارس',
+        date: 'الخميس ٢٨ يناير',
         time: '٨:٣٠ مساءً',
         place: 'تراس النيل — سانت ريجيس',
         dress: 'سمارت كاجوال ليلي',
@@ -232,7 +232,7 @@ export const BOOK_SCROLL_THEMES = {
       {
         name: 'حفل الزفاف الكبير',
         icon: 'celebrate',
-        date: 'الجمعة ٥ مارس',
+        date: 'الخميس ٢٨ يناير',
         time: '٨:٣٠ مساءً',
         place: 'القاعة الماسية — فندق سانت ريجيس',
         dress: 'أسود، كحلي، وذهبي',
@@ -241,7 +241,7 @@ export const BOOK_SCROLL_THEMES = {
       {
         name: 'سهرة ما بعد الحفل',
         icon: 'dinner',
-        date: 'الجمعة ٥ مارس',
+        date: 'الخميس ٢٨ يناير',
         time: '١١:٣٠ مساءً',
         place: 'لاونج السماء المفتوح',
         dress: 'أزياء سهرة مريحة',
@@ -256,7 +256,7 @@ export const BOOK_SCROLL_THEMES = {
     ],
     reception: {
       title: 'حفل العشاء والسهرة',
-      when: 'الجمعة، ٥ مارس ٢٠٢٧',
+      when: 'الخميس، ٢٨ يناير ٢٠٢٧',
       where: 'من الساعة ٨:٣٠ مساءً · القاعة الماسية — فندق سانت ريجيس، كورنيش النيل',
       dress: 'بلاك تاي · كحلي وذهبي'
     },
@@ -285,13 +285,13 @@ export const BOOK_SCROLL_THEMES = {
     },
     inviteLine: 'في أجواء الطبيعة الهادئة، يسعدنا دعوتكم لحضور حفل زفافنا النهاري',
     wedding: {
-      datetime: '2027-03-19T16:30:00+02:00',
-      dow: 'الجمعة',
-      day: '١٩',
-      month: 'مارس',
+      datetime: '2027-01-28T16:30:00+02:00',
+      dow: 'الخميس',
+      day: '٢٨',
+      month: 'يناير',
       year: '٢٠٢٧',
       timeLabel: 'يبدأ الحفل الساعة ٤:٣٠ عصراً',
-      seeYou: 'نتشوق للقائكم في الحديقة يوم الجمعة، ١٩ مارس ٢٠٢٧'
+      seeYou: 'نتشوق للقائكم في الحديقة يوم الخميس، ٢٨ يناير ٢٠٢٧'
     },
     heroPhoto: '/templates/sage-garden/p-venue.webp',
     music: '/audio/sage-garden.mp3',
@@ -301,7 +301,7 @@ export const BOOK_SCROLL_THEMES = {
       {
         name: 'عقد القران بالحديقة',
         icon: 'rings',
-        date: 'الجمعة ١٩ مارس',
+        date: 'الخميس ٢٨ يناير',
         time: '٤:٣٠ عصراً',
         place: 'جناح الياسمين — الشيخ زايد',
         dress: 'أخضر مريمي وأوف وايت',
@@ -310,7 +310,7 @@ export const BOOK_SCROLL_THEMES = {
       {
         name: 'جلسة التصوير والضيافة',
         icon: 'henna',
-        date: 'الجمعة ١٩ مارس',
+        date: 'الخميس ٢٨ يناير',
         time: '٥:٣٠ مساءً',
         place: 'الممر الزهري المفتوح',
         dress: 'ألوان طبيعية باستيل',
@@ -319,7 +319,7 @@ export const BOOK_SCROLL_THEMES = {
       {
         name: 'دخول العروسين',
         icon: 'celebrate',
-        date: 'الجمعة ١٩ مارس',
+        date: 'الخميس ٢٨ يناير',
         time: '٦:٣٠ مساءً',
         place: 'حديقة الزيتون الرئيسية',
         dress: 'بيج، شامبين، وزيتوني',
@@ -328,7 +328,7 @@ export const BOOK_SCROLL_THEMES = {
       {
         name: 'العشاء تحت الأضواء',
         icon: 'dinner',
-        date: 'الجمعة ١٩ مارس',
+        date: 'الخميس ٢٨ يناير',
         time: '٨:٠٠ مساءً',
         place: 'تراس فيلا الياسمين',
         dress: 'أنيق ومريح للحدائق',
@@ -343,7 +343,7 @@ export const BOOK_SCROLL_THEMES = {
     ],
     reception: {
       title: 'حفل العشاء في الحديقة',
-      when: 'الجمعة، ١٩ مارس ٢٠٢٧',
+      when: 'الخميس، ٢٨ يناير ٢٠٢٧',
       where: 'من الساعة ٦:٣٠ مساءً · فيلا الياسمين للحدائق — الشيخ زايد، الجيزة',
       dress: 'أوف وايت · مريمي · شامبين'
     },

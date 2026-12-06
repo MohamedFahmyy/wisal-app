@@ -335,7 +335,7 @@ const staticPages = [
   {
     path: 'mazen-farida',
     title: 'عقد قران و حفل زفاف مازن & فريدة | وِصال',
-    description: 'اضغط على الختم وافتح الدعوة 🤍 — 14 يناير 2027 بقاعة الياسمين على كورنيش النيل.',
+    description: 'اضغط على الختم وافتح الدعوة 🤍 — 28 يناير 2027 بقاعة الياسمين على كورنيش النيل.',
     image: '/farha/mf-intro-poster.jpg',
     url: 'https://wisal-app-six.vercel.app/mazen-farida'
   },

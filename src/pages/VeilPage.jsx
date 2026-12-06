@@ -19,8 +19,8 @@ export default function VeilPage() {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef(null);
 
-  // Live Countdown (24 June 2027, 18:45 Cairo time UTC+3)
-  const targetDate = useRef(new Date('2027-06-24T18:45:00+03:00').getTime());
+  // Live Countdown (28 January 2027, 18:45 Cairo time UTC+2)
+  const targetDate = useRef(new Date('2027-01-28T18:45:00+02:00').getTime());
   const [timeLeft, setTimeLeft] = useState({ d: 0, h: 0, m: 0, s: 0 });
 
   // Scratch card state
@@ -153,8 +153,8 @@ export default function VeilPage() {
     }
     setRevealedMessage(
       isArabic
-        ? 'اتسجل عندك؟ الخميس ٢٤ يونيو ٢٠٢٧ 🤍'
-        : 'Saved the date? Thursday, 24 June 2027 🤍'
+        ? 'اتسجل عندك؟ الخميس ٢٨ يناير ٢٠٢٧ 🤍'
+        : 'Saved the date? Thursday, 28 January 2027 🤍'
     );
   }, [isScratchDone, isArabic]);
 
@@ -224,8 +224,8 @@ export default function VeilPage() {
     if (isScratchDone) {
       setRevealedMessage(
         nextLang === 'ar'
-          ? 'اتسجل عندك؟ الخميس ٢٤ يونيو ٢٠٢٧ 🤍'
-          : 'Saved the date? Thursday, 24 June 2027 🤍'
+          ? 'اتسجل عندك؟ الخميس ٢٨ يناير ٢٠٢٧ 🤍'
+          : 'Saved the date? Thursday, 28 January 2027 🤍'
       );
     }
   };
@@ -246,10 +246,10 @@ export default function VeilPage() {
 
     const msg = isArabic
       ? (isYes
-          ? `${trimmedName}، مستنيينك يوم ٢٤ يونيو. اتسجل حضور ${formData.guestCount} فرد.`
+          ? `${trimmedName}، مستنيينك يوم ٢٨ يناير. اتسجل حضور ${formData.guestCount} فرد.`
           : `${trimmedName}، هتوحشنا، وشكرًا على تهنئتك.`)
       : (isYes
-          ? `${trimmedName}, see you on 24 June. Party of ${formData.guestCount}.`
+          ? `${trimmedName}, see you on 28 January. Party of ${formData.guestCount}.`
           : `${trimmedName}, you will be missed. Thank you for your wishes.`);
 
     setThanksMsg(msg);
@@ -369,10 +369,10 @@ export default function VeilPage() {
                 <span className="ar">الخميس</span>
                 <span className="en">Thursday</span>
               </small>
-              <b>24</b>
+              <b>28</b>
               <span>
-                <span className="ar">يونيو ٢٠٢٧</span>
-                <span className="en">June 2027</span>
+                <span className="ar">يناير ٢٠٢٧</span>
+                <span className="en">January 2027</span>
               </span>
               <small>
                 <span className="ar">من ٦:٤٥ مساءً</span>
@@ -506,7 +506,7 @@ export default function VeilPage() {
             </a>
             <a
               className="btn"
-              href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Aya%20%26%20Abdelrahman%20%C2%B7%20Katb%20el-Ketab%20%26%20Wedding&dates=20270624T154500Z%2F20270624T204500Z&location=Villa%20Yasmine%2C%20Zamalek%2C%20Cairo%20%C2%B7%20The%20garden"
+              href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Aya%20%26%20Abdelrahman%20%C2%B7%20Katb%20el-Ketab%20%26%20Wedding&dates=20270128T164500Z%2F20270128T214500Z&location=Villa%20Yasmine%2C%20Zamalek%2C%20Cairo%20%C2%B7%20The%20garden"
               target="_blank"
               rel="noopener noreferrer"
             >

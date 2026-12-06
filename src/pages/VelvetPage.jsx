@@ -67,8 +67,8 @@ export default function VelvetPage() {
   const [wishes, setWishes] = useState([]);
   const [visibleWishesCount, setVisibleWishesCount] = useState(5);
 
-  // Live Countdown State (Sunday, 20 Dec 2026, 20:00 Cairo Time)
-  const targetDate = useRef(new Date('2026-12-20T20:00:00+02:00').getTime());
+  // Live Countdown State (Thursday, 28 Jan 2027, 20:00 Cairo Time)
+  const targetDate = useRef(new Date('2027-01-28T20:00:00+02:00').getTime());
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
 
   // Floating Petals
@@ -242,8 +242,8 @@ export default function VelvetPage() {
     title: 'حفل خطوبة عبدالرحمن و آية 💍',
     description: 'يسعدنا ويشرفنا حضوركم ومشاركتنا فرحتنا بليلة العمر بقاعة الياسمين بمصر الجديدة.',
     location: 'قاعة الياسمين، مصر الجديدة، القاهرة',
-    startDate: '20261220T180000Z', // 20:00 Cairo is 18:00 UTC
-    endDate: '20261220T220000Z'
+    startDate: '20270128T180000Z', // 20:00 Cairo is 18:00 UTC
+    endDate: '20270128T220000Z'
   };
 
   const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
@@ -300,7 +300,7 @@ export default function VelvetPage() {
                 <path d="M10 0L13 10L10 20L7 10Z" />
               </svg>
             </div>
-            <p className="dt">الأحد ٢٠ ديسمبر ٢٠٢٦</p>
+            <p className="dt">الخميس ٢٨ يناير ٢٠٢٧</p>
             <p className="inv">يتشرفون بدعوتكم</p>
             <button className="velvet-open-btn" onClick={handleOpenInvitation} type="button">
               افتح الدعوة
@@ -376,12 +376,12 @@ export default function VelvetPage() {
             <div className="velvet-when">
               <div className="side">
                 <span>٨:٠٠ مساءً</span>
-                <span>الأحد</span>
+                <span>الخميس</span>
               </div>
-              <div className="day">٢٠</div>
+              <div className="day">٢٨</div>
               <div className="side">
-                <span>ديسمبر</span>
-                <span>٢٠٢٦</span>
+                <span>يناير</span>
+                <span>٢٠٢٧</span>
               </div>
             </div>
           </div>
@@ -471,9 +471,9 @@ export default function VelvetPage() {
               </div>
             </div>
 
-            {/* December 2026 Interactive Calendar */}
+            {/* January 2027 Interactive Calendar */}
             <div className="velvet-cal">
-              <h4>ديسمبر ٢٠٢٦</h4>
+              <h4>يناير ٢٠٢٧</h4>
               <div className="g">
                 <span className="w">أحد</span>
                 <span className="w">إثنين</span>
@@ -483,13 +483,16 @@ export default function VelvetPage() {
                 <span className="w">جمعة</span>
                 <span className="w">سبت</span>
 
-                {/* Empty cells for Dec 1 (starts on Tuesday -> Sun, Mon empty) */}
+                {/* Empty cells for Jan 1, 2027 (starts on Friday -> Sun..Thu empty) */}
+                <span />
+                <span />
+                <span />
                 <span />
                 <span />
 
-                {/* Dec 1 through Dec 31 */}
+                {/* Jan 1 through Jan 31 */}
                 {Array.from({ length: 31 }, (_, i) => i + 1).map((day) => {
-                  const isEventDay = day === 20;
+                  const isEventDay = day === 28;
                   return (
                     <span key={day} className={isEventDay ? 'hit' : ''}>
                       {toArabicDigits(day)}

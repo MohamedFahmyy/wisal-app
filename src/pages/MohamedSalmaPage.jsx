@@ -648,7 +648,7 @@ export default function MohamedSalmaPage({ version: propVersion }) {
 
         <ArabicDivider />
 
-        {/* 3. Scratch-To-Reveal Date Cards (30 نوفمبر 2026) */}
+        {/* 3. Scratch-To-Reveal Date Cards (28 يناير 2027) */}
         <section className="mf-scratch-section">
           <h2 className="mf-scratch-title">تاريخ الخطوبة</h2>
           <p className="mf-scratch-subtitle">
@@ -656,9 +656,9 @@ export default function MohamedSalmaPage({ version: propVersion }) {
           </p>
 
           <div className="mf-scratch-grid">
-            <ScratchCard value="30" label="اليوم" isPink={isPink} />
-            <ScratchCard value="نوفمبر" label="الشهر" isMonth={true} isPink={isPink} />
-            <ScratchCard value="2026" label="السنة" isPink={isPink} />
+            <ScratchCard value="28" label="اليوم" isPink={isPink} />
+            <ScratchCard value="يناير" label="الشهر" isMonth={true} isPink={isPink} />
+            <ScratchCard value="2027" label="السنة" isPink={isPink} />
           </div>
         </section>
 
@@ -782,11 +782,11 @@ export default function MohamedSalmaPage({ version: propVersion }) {
 
         <ArabicDivider />
 
-        {/* 5. Isolated Live Countdown targeting 30 Nov 2026 (No full page re-renders) */}
+        {/* 5. Isolated Live Countdown targeting 28 Jan 2027 (No full page re-renders) */}
         <section className="mf-countdown-section">
           <h2 className="mf-countdown-title">العد التنازلي</h2>
           <p className="mf-countdown-sub">حتى نلتقي ونفرح معًا في يوم خطوبتنا 💍</p>
-          <LiveCountdown targetDateStr="2026-11-30T19:00:00+02:00" />
+          <LiveCountdown targetDateStr="2027-01-28T19:00:00+02:00" />
         </section>
 
         <ArabicDivider />

@@ -117,8 +117,8 @@ export default function PearlPage() {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef(null);
 
-  // Live Countdown (18 February 2027, 19:00 Cairo time)
-  const targetDate = useRef(new Date('2027-02-18T19:00:00+02:00').getTime());
+  // Live Countdown (28 January 2027, 19:00 Cairo time)
+  const targetDate = useRef(new Date('2027-01-28T19:00:00+02:00').getTime());
   const [timeLeft, setTimeLeft] = useState({ d: 0, h: 0, m: 0, s: 0 });
 
   // Scratch card state
@@ -385,8 +385,8 @@ export default function PearlPage() {
     }
     setRevealedMessage(
       isArabic
-        ? 'اتسجل عندك؟ الخميس ١٨ فبراير ٢٠٢٧ 🤍'
-        : 'Saved the date? Thursday, 18 February 2027 🤍'
+        ? 'اتسجل عندك؟ الخميس ٢٨ يناير ٢٠٢٧ 🤍'
+        : 'Saved the date? Thursday, 28 January 2027 🤍'
     );
   }, [isScratchDone, isArabic]);
 
@@ -456,8 +456,8 @@ export default function PearlPage() {
     if (isScratchDone) {
       setRevealedMessage(
         nextLang === 'ar'
-          ? 'اتسجل عندك؟ الخميس ١٨ فبراير ٢٠٢٧ 🤍'
-          : 'Saved the date? Thursday, 18 February 2027 🤍'
+          ? 'اتسجل عندك؟ الخميس ٢٨ يناير ٢٠٢٧ 🤍'
+          : 'Saved the date? Thursday, 28 January 2027 🤍'
       );
     }
   };
@@ -478,10 +478,10 @@ export default function PearlPage() {
 
     const msg = isArabic
       ? (isYes
-          ? `${trimmedName}، مستنيينك يوم ١٨ فبراير. اتسجل حضور ${formData.guestCount} فرد.`
+          ? `${trimmedName}، مستنيينك يوم ٢٨ يناير. اتسجل حضور ${formData.guestCount} فرد.`
           : `${trimmedName}، هتوحشنا، وشكرًا على تهنئتك.`)
       : (isYes
-          ? `${trimmedName}, see you on 18 February. Party of ${formData.guestCount}.`
+          ? `${trimmedName}, see you on 28 January. Party of ${formData.guestCount}.`
           : `${trimmedName}, you will be missed. Thank you for your wishes.`);
 
     setThanksMsg(msg);
@@ -692,10 +692,10 @@ export default function PearlPage() {
                 <span className="ar">الخميس</span>
                 <span className="en">Thursday</span>
               </small>
-              <b>18</b>
+              <b>28</b>
               <span>
-                <span className="ar">فبراير ٢٠٢٧</span>
-                <span className="en">February 2027</span>
+                <span className="ar">يناير ٢٠٢٧</span>
+                <span className="en">January 2027</span>
               </span>
               <small>
                 <span className="ar">الساعة ٧ مساءً</span>
@@ -819,7 +819,7 @@ export default function PearlPage() {
             </a>
             <a
               className="btn"
-              href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Laila%20%26%20Youssef%20%C2%B7%20Katb%20el-Ketab%20%26%20Wedding&dates=20270218T170000Z%2F20270218T220000Z&location=Al%20Yaqout%20Hall%2C%20Heliopolis%2C%20Cairo"
+              href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Laila%20%26%20Youssef%20%C2%B7%20Katb%20el-Ketab%20%26%20Wedding&dates=20270128T170000Z%2F20270128T220000Z&location=Al%20Yaqout%20Hall%2C%20Heliopolis%2C%20Cairo"
               target="_blank"
               rel="noopener noreferrer"
             >

@@ -173,7 +173,7 @@ export default function MazenFaridaPage() {
   const timelineTrackRef = useRef(null);
   const flowerRunnerRef = useRef(null);
 
-  // Countdown State for 14 Jan 2027 19:00 Cairo Time
+  // Countdown State for 28 Jan 2027 19:00 Cairo Time
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
 
   // RSVP Form State
@@ -210,7 +210,7 @@ export default function MazenFaridaPage() {
 
   // Countdown timer logic
   useEffect(() => {
-    const targetDate = new Date('2027-01-14T19:00:00+02:00').getTime();
+    const targetDate = new Date('2027-01-28T19:00:00+02:00').getTime();
 
     const updateTimer = () => {
       const now = Date.now();
@@ -505,7 +505,7 @@ export default function MazenFaridaPage() {
             </h1>
             <p className="mf-hero-title">عقد قران و حفل زفاف</p>
             <p className="mf-hero-datetime">
-              14 يناير 2027
+              28 يناير 2027
               <br />
               الساعة 7:00 مساءً
             </p>
@@ -522,7 +522,7 @@ export default function MazenFaridaPage() {
           </p>
 
           <div className="mf-scratch-grid">
-            <ScratchCard value="14" label="اليوم" />
+            <ScratchCard value="28" label="اليوم" />
             <ScratchCard value="يناير" label="الشهر" isMonth={true} />
             <ScratchCard value="2027" label="السنة" />
           </div>

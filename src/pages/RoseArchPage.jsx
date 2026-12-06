@@ -68,8 +68,8 @@ export default function RoseArchPage() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [formError, setFormError] = useState('');
 
-  // Live Countdown State (Saturday, 8 May 2027, 19:00 Cairo Time)
-  const targetDate = useRef(new Date('2027-05-08T19:00:00+02:00').getTime());
+  // Live Countdown State (Thursday, 28 Jan 2027, 19:00 Cairo Time)
+  const targetDate = useRef(new Date('2027-01-28T19:00:00+02:00').getTime());
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
 
   // Floating Petals
@@ -201,7 +201,7 @@ export default function RoseArchPage() {
   // Google Calendar URL
   const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
     'حفل زفاف يحيى و ليلى 🌹'
-  )}&dates=20270508T170000Z/20270508T220000Z&details=${encodeURIComponent(
+  )}&dates=20270128T170000Z/20270128T220000Z&details=${encodeURIComponent(
     'يسعدنا ويشرفنا حضوركم ومشاركتنا فرحتنا بحديقة الورد بالمعادي.'
   )}&location=${encodeURIComponent('حديقة الورد، المعادي، القاهرة')}`;
 
@@ -241,7 +241,7 @@ export default function RoseArchPage() {
               <div className="wreath-inner">
                 <p className="type">دعوة زفاف</p>
                 <div className="initials">ل &amp; ي</div>
-                <p className="date-dot">٨ . ٥ . ٢٠٢٧</p>
+                <p className="date-dot">٢٨ . ١ . ٢٠٢٧</p>
               </div>
             </div>
 
@@ -277,7 +277,7 @@ export default function RoseArchPage() {
             <h1 className="name-b">ليلى</h1>
           </div>
 
-          <p className="date-badge">٨ مايو ٢٠٢٧</p>
+          <p className="date-badge">٢٨ يناير ٢٠٢٧</p>
 
           <div className="gate-illustration">
             <img src="/img/rosearch/gate-pink-roses.webp" alt="بوابة حديقة الورد" />
@@ -316,7 +316,7 @@ export default function RoseArchPage() {
         {/* Programme Section (Zig-Zag Milestones) */}
         <section className="rosearch-section" style={{ paddingInline: 12 }}>
           <h2 className="rosearch-h rosearch-rv in">برنامج الحفل</h2>
-          <p className="rosearch-sub rosearch-rv in">السبت ٨ مايو ٢٠٢٧</p>
+          <p className="rosearch-sub rosearch-rv in">الخميس ٢٨ يناير ٢٠٢٧</p>
           <div className="rosearch-divider rosearch-rv in">
             <svg viewBox="0 0 24 22" fill="currentColor">
               <path d="M12 21C5 15.5 1 12 1 7a5.5 5.5 0 0 1 11-1.6A5.5 5.5 0 0 1 23 7c0 5-4 8.5-11 14z" />
@@ -386,7 +386,7 @@ export default function RoseArchPage() {
           <div className="rosearch-venue-meta rosearch-rv in">
             <h3 className="hall">حديقة الورد</h3>
             <p className="addr">المعادي، القاهرة</p>
-            <p className="when-txt">السبت ٨ مايو ٢٠٢٧ · ٧:٠٠ مساءً</p>
+            <p className="when-txt">الخميس ٢٨ يناير ٢٠٢٧ · ٧:٠٠ مساءً</p>
           </div>
 
           <div className="rosearch-vbtns rosearch-rv in">
@@ -558,7 +558,7 @@ export default function RoseArchPage() {
                       </svg>
                     </div>
                     <div>
-                      <b style={{ fontSize: '16px', color: '#7A4E55' }}>السبت ٨ مايو ٢٠٢٧</b>
+                      <b style={{ fontSize: '16px', color: '#7A4E55' }}>الخميس ٢٨ يناير ٢٠٢٧</b>
                       <small style={{ fontSize: '12px', color: '#9e7f85' }}>٧:٠٠ مساءً</small>
                     </div>
                   </div>
