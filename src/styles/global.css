@@ -1046,6 +1046,42 @@ img {
 .card-theme-rozana .card-person-names { color: #3f3b33; }
 .card-theme-rozana .card-date-line { color: #96492f; }
 
+.card-theme-velvet-scroll .card-thumbnail-art {
+  background: linear-gradient(155deg, #5a1420 0%, #3a0a12 100%);
+  color: #f3dcd6;
+}
+.card-theme-velvet-scroll .card-person-names { color: #f3dcd6; }
+.card-theme-velvet-scroll .card-date-line { color: #e0bd70; }
+
+.card-theme-rose-blush .card-thumbnail-art {
+  background: linear-gradient(150deg, #fde6ec 0%, #f3d3db 100%);
+  color: #4a1d2a;
+}
+.card-theme-rose-blush .card-person-names { color: #8c1d40; }
+.card-theme-rose-blush .card-date-line { color: #9a6b77; }
+
+.card-theme-royal-marigold .card-thumbnail-art {
+  background: linear-gradient(150deg, #ffe7b8 0%, #f6c77a 100%);
+  color: #4a1408;
+}
+.card-theme-royal-marigold .card-person-names { color: #a3120f; }
+.card-theme-royal-marigold .card-date-line { color: #8a5a3c; }
+
+.card-theme-midnight-gold .card-thumbnail-art {
+  background: linear-gradient(155deg, #1d2a5c 0%, #090e22 100%);
+  color: #efe6d2;
+}
+.card-theme-midnight-gold .emblem-glyph { color: #e6c27a; }
+.card-theme-midnight-gold .card-person-names { color: #e6c27a; }
+.card-theme-midnight-gold .card-date-line { color: #b6aec6; }
+
+.card-theme-ivory-sage .card-thumbnail-art {
+  background: linear-gradient(150deg, #f7f6ee 0%, #dde3d2 100%);
+  color: #2f3a2f;
+}
+.card-theme-ivory-sage .card-person-names { color: #4f6b4a; }
+.card-theme-ivory-sage .card-date-line { color: #727d6d; }
+
 /* =========================================================================
    HOW IT WORKS (4 Steps)
    ========================================================================= */

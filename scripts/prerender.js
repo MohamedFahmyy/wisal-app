@@ -440,6 +440,41 @@ const staticPages = [
     url: 'https://wisal-app-six.vercel.app/rozana'
   },
   {
+    path: 'velvet-scroll',
+    title: 'دعوة زفاف عمرو & مريم | الظرف المخملي بالتمرير — وِصال',
+    description: 'ظرف مخملي عنابي بأربع طيّات 3D يُفتح بالتمرير، زخرفة ذهبية مضيئة، رسومات خطية، وبرنامج الاحتفالات الكامل.',
+    image: '/img/velvet/cover.webp',
+    url: 'https://wisal-app-six.vercel.app/velvet-scroll'
+  },
+  {
+    path: 'rose-blush',
+    title: 'دعوة زفاف زياد & ريم 🌹 | الوردي الملكي — وِصال',
+    description: 'كتاب دعوة زفاف 3D بالوردي والعنابي، بتلات ورد متساقطة، شُرّابة كشف التاريخ، وبطاقات الفعاليات التفاعلية.',
+    image: '/img/rosearch/arch-pink-roses.webp',
+    url: 'https://wisal-app-six.vercel.app/rose-blush'
+  },
+  {
+    path: 'royal-marigold',
+    title: 'دعوة زفاف أحمد & دينا ✨ | الذهبي القرمزي — وِصال',
+    description: 'دعوة زفاف قصور ملكية بالقرمزي والذهب الدافئ مع بتلات ذهبية، غلاف كتاب 3D، وشُرّابة كشف الموعد.',
+    image: '/img/ivory/arcade.jpg',
+    url: 'https://wisal-app-six.vercel.app/royal-marigold'
+  },
+  {
+    path: 'midnight-gold',
+    title: 'دعوة زفاف مصطفى & لينا ✦ | ليلة الذهب — وِصال',
+    description: 'دعوة زفاف ليلية بالكحلي السماوي والذهب المتلألئ مع غبار ذهبي سابح وغلاف كتاب 3D وشُرّابة كشف الموعد.',
+    image: '/img/lune/gate.jpg',
+    url: 'https://wisal-app-six.vercel.app/midnight-gold'
+  },
+  {
+    path: 'ivory-sage',
+    title: 'دعوة زفاف خالد & مي 🌿 | حديقة المريمية — وِصال',
+    description: 'دعوة زفاف نهارية بالعاجي والأخضر المريمي مع أوراق شجر متساقطة وغلاف كتاب 3D وشُرّابة كشف الموعد.',
+    image: '/templates/sage-garden/p-venue.webp',
+    url: 'https://wisal-app-six.vercel.app/ivory-sage'
+  },
+  {
     path: 'guests',
     title: 'لوحة إدارة قائمة الضيوف وتأكيد الحضور — وِصال',
     description: 'متابعة حية لتأكيدات الحضور واعتذارات المعازيم، إجمالي الأفراد، ورسائل التهاني مع إمكانية مشاركتها ستوري وتصدير ملف Excel.',

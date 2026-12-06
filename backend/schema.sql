@@ -33,4 +33,9 @@ INSERT IGNORE INTO invitations (id, owner_key_hash) VALUES
   ('inv_sage_garden', SHA2('sage_garden_key', 256)),
   ('inv_adam_jana', SHA2('adam_jana_key', 256)),
   ('inv_ahmed_mia', SHA2('ahmed_mia_key', 256)),
-  ('inv_rozana', SHA2('rozana_key', 256));
+  ('inv_rozana', SHA2('rozana_key', 256)),
+  ('inv_velvet_scroll', SHA2('velvet_scroll_key', 256)),
+  ('inv_rose_blush', SHA2('rose_blush_key', 256)),
+  ('inv_royal_marigold', SHA2('royal_marigold_key', 256)),
+  ('inv_midnight_gold', SHA2('midnight_gold_key', 256)),
+  ('inv_ivory_sage', SHA2('ivory_sage_key', 256));

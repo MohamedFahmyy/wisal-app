@@ -1890,6 +1890,269 @@ export const invitations = [
       secondaryAccent: '#b7a06b',
       bgMuted: '#ece6d8'
     }
+  },
+  {
+    id: 'inv_velvet_scroll',
+    slug: 'velvet-scroll',
+    template: 'velvet-scroll',
+    category: 'wedding',
+    categoryLabel: 'زفاف',
+    categoryLabelEn: 'Wedding',
+    language: 'ar',
+    tag: 'الظرف المخملي المفتوح بالتمرير 3D',
+    tagEn: 'Scroll-to-Open 3D Velvet Envelope',
+    titleAr: 'دعوة زفاف عمرو & مريم | الظرف المخملي بالتمرير — وِصال',
+    titleEn: 'Amr & Mariam — Scroll-Open Velvet Envelope | Wisal',
+    description: 'تجربة ظرف مخملي عنابي بأربع طيّات ثلاثية الأبعاد تُفتح تدريجياً مع التمرير، زخرفة ذهبية مضيئة، رسومات خطية ترسم نفسها، ومشاهد سينمائية متتابعة حتى بطاقة الختام.',
+    descriptionEn: 'A 4-flap 3D embossed burgundy velvet envelope that unfolds smoothly as guests scroll, revealing choreographed calligraphy scenes, self-drawing rings line art, events, and RSVP.',
+    people: {
+      firstPerson: 'عمرو',
+      secondPerson: 'مريم',
+      firstPersonEn: 'Amr',
+      secondPersonEn: 'Mariam',
+      relation: '&',
+      parentsAr: 'عائلتا الشافعي والسعداوي',
+      parentsEn: 'The El-Shafei & El-Saadawy Families'
+    },
+    event: {
+      type: 'wedding',
+      title: 'حفل زفاف عمرو ومريم',
+      titleEn: 'Wedding of Amr & Mariam',
+      subtitle: 'بمباركة الأهل والأحبة',
+      date: '2027-02-20',
+      time: '20:00',
+      timeFormatted: '٨:٠٠ مساءً',
+      dateFormatted: 'السبت، ٢٠ فبراير ٢٠٢٧',
+      timezone: 'Africa/Cairo',
+      description: 'دعوتكم وحضوركم هما أجمل هدية لنا في ليلة العمر.'
+    },
+    venue: {
+      name: 'Four Seasons Hotel Cairo at Nile Plaza',
+      nameAr: 'فندق فورسيزونز نايل بلازا',
+      city: 'القاهرة، مصر',
+      address: 'جاردن سيتي — كورنيش النيل، القاهرة',
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Four+Seasons+Nile+Plaza+Cairo',
+      coordinates: '30.0365, 31.2295'
+    },
+    media: {
+      coverImage: '/img/velvet/cover.webp',
+      ogImage: '/img/velvet/cover.webp',
+      music: '/audio/velvet-voice.mp3'
+    },
+    closing: {
+      dua: 'دعواتكم الصادقة وحضوركم هما أجمل هدية لنا.',
+      signoff: 'عائلتا الشافعي والسعداوي'
+    },
+    settings: { showCountdown: true, showLocation: true, showRSVP: true, showMusic: true, showCalendar: true },
+    theme: { primaryAccent: '#c99a45', secondaryAccent: '#58141f', bgMuted: '#ebe4d8' }
+  },
+  {
+    id: 'inv_rose_blush',
+    slug: 'rose-blush',
+    template: 'rose-blush',
+    category: 'wedding',
+    categoryLabel: 'زفاف',
+    categoryLabelEn: 'Wedding',
+    language: 'ar',
+    tag: 'كتاب الورد وشُرّابة كشف الموعد',
+    tagEn: 'Rose Blush Book & Tassel Scroll',
+    titleAr: 'دعوة زفاف زياد & ريم 🌹 | الوردي الملكي — وِصال',
+    titleEn: 'Ziad & Reem — Rose Blush Book Invitation | Wisal',
+    description: 'دعوة بتصميم كتاب فاخر يُفتح بتقنية 3D مع تساقط بتلات الورد الوردي، أسماء تُكتب تلقائياً داخل قوس رومانسي، شُرّابة ذهبية تُسحب لكشف التاريخ، وبطاقات فعاليات قابلة للتمرير.',
+    descriptionEn: 'Blush pink & maroon luxury 3D opening book cover with falling rose petals, typewriter couple names, pull-to-reveal tassel scroll, swipeable celebration cards, and animated map.',
+    people: {
+      firstPerson: 'زياد',
+      secondPerson: 'ريم',
+      firstPersonEn: 'Ziad',
+      secondPersonEn: 'Reem',
+      relation: '&'
+    },
+    event: {
+      type: 'wedding',
+      title: 'حفل زفاف زياد وريم',
+      titleEn: 'Wedding of Ziad & Reem',
+      date: '2027-02-12',
+      time: '19:30',
+      timeFormatted: '٧:٣٠ مساءً',
+      dateFormatted: 'الجمعة، ١٢ فبراير ٢٠٢٧',
+      timezone: 'Africa/Cairo',
+      description: 'يسعدنا ويشرفنا دعوتكم لمشاركتنا فرحة العمر.'
+    },
+    venue: {
+      name: 'The Nile Ritz-Carlton Cairo',
+      nameAr: 'فندق نايل ريتز كارلتون',
+      city: 'القاهرة، مصر',
+      address: 'ميدان التحرير — كورنيش النيل، القاهرة',
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=The+Nile+Ritz-Carlton+Cairo',
+      coordinates: '30.0458, 31.2323'
+    },
+    media: {
+      coverImage: '/img/rosearch/arch-pink-roses.webp',
+      ogImage: '/img/rosearch/arch-pink-roses.webp',
+      music: '/audio/veil.mp3'
+    },
+    closing: {
+      dua: 'فرحتنا لا تكتمل إلا بحضوركم الغالي.',
+      signoff: 'عائلتا المنشاوي وشوقي'
+    },
+    settings: { showCountdown: true, showLocation: true, showRSVP: true, showMusic: true, showCalendar: true },
+    theme: { primaryAccent: '#8c1d40', secondaryAccent: '#c9a15a', bgMuted: '#f8eef0' }
+  },
+  {
+    id: 'inv_royal_marigold',
+    slug: 'royal-marigold',
+    template: 'royal-marigold',
+    category: 'wedding',
+    categoryLabel: 'زفاف',
+    categoryLabelEn: 'Wedding',
+    language: 'ar',
+    tag: 'الكتاب الملكي القرمزي والذهب',
+    tagEn: 'Royal Marigold Crimson & Gold Book',
+    titleAr: 'دعوة زفاف أحمد & دينا ✨ | الذهبي القرمزي — وِصال',
+    titleEn: 'Ahmed & Dina — Royal Marigold Wedding Invitation | Wisal',
+    description: 'تصميم قصور ملكي باللون الأحمر القرمزي والذهب الدافئ مع بتلات ذهبية متساقطة، غلاف كتاب 3D، شُرّابة سحب الموعد، بطاقات الفعاليات مع طابع الملابس، وخريطة متحركة.',
+    descriptionEn: 'Deep crimson & warm saffron gold palace wedding book with falling golden petals, pull-to-reveal scroll, swipeable festivities, story gallery, and animated route map.',
+    people: {
+      firstPerson: 'أحمد',
+      secondPerson: 'دينا',
+      firstPersonEn: 'Ahmed',
+      secondPersonEn: 'Dina',
+      relation: '&'
+    },
+    event: {
+      type: 'wedding',
+      title: 'حفل زفاف أحمد ودينا',
+      titleEn: 'Wedding of Ahmed & Dina',
+      date: '2027-02-26',
+      time: '20:00',
+      timeFormatted: '٨:٠٠ مساءً',
+      dateFormatted: 'الجمعة، ٢٦ فبراير ٢٠٢٧',
+      timezone: 'Africa/Cairo',
+      description: 'يتشرفان بدعوتكم لحضور حفل زفافهما الملكي.'
+    },
+    venue: {
+      name: 'Manial Palace Gardens',
+      nameAr: 'قصر محمد علي — المنيل',
+      city: 'القاهرة، مصر',
+      address: 'شارع السرايا — المنيل، القاهرة',
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Manial+Palace+Cairo',
+      coordinates: '30.0267, 31.2292'
+    },
+    media: {
+      coverImage: '/img/ivory/arcade.jpg',
+      ogImage: '/img/ivory/arcade.jpg',
+      music: '/audio/pearl.mp3'
+    },
+    closing: {
+      dua: 'حضوركم تاج فرحتنا وبهجة ليلتنا.',
+      signoff: 'عائلتا الحسيني والبدري'
+    },
+    settings: { showCountdown: true, showLocation: true, showRSVP: true, showMusic: true, showCalendar: true },
+    theme: { primaryAccent: '#a3120f', secondaryAccent: '#c8902e', bgMuted: '#fff4e0' }
+  },
+  {
+    id: 'inv_midnight_gold',
+    slug: 'midnight-gold',
+    template: 'midnight-gold',
+    category: 'wedding',
+    categoryLabel: 'زفاف',
+    categoryLabelEn: 'Wedding',
+    language: 'ar',
+    tag: 'سماء الليل الكحلي وغبار الذهب',
+    tagEn: 'Midnight Navy & Drifting Gold Dust',
+    titleAr: 'دعوة زفاف مصطفى & لينا ✦ | ليلة الذهب — وِصال',
+    titleEn: 'Mostafa & Lina — Midnight Gold Wedding Invitation | Wisal',
+    description: 'دعوة ليلية فاخرة بالكحلي الداكن والذهب المتلألئ مع ذرّات غبار ذهبي سابحة، غلاف كتاب 3D، شُرّابة كشف الموعد، حكاية العروسين داخل أقواس، وتأكيد حضور فوري.',
+    descriptionEn: 'Night-sky navy and champagne gold luxury book invitation with drifting gold stardust, pull-to-reveal scroll, swipeable events, arch story gallery, and RSVP.',
+    people: {
+      firstPerson: 'مصطفى',
+      secondPerson: 'لينا',
+      firstPersonEn: 'Mostafa',
+      secondPersonEn: 'Lina',
+      relation: '&'
+    },
+    event: {
+      type: 'wedding',
+      title: 'حفل زفاف مصطفى ولينا',
+      titleEn: 'Wedding of Mostafa & Lina',
+      date: '2027-03-05',
+      time: '20:30',
+      timeFormatted: '٨:٣٠ مساءً',
+      dateFormatted: 'الجمعة، ٥ مارس ٢٠٢٧',
+      timezone: 'Africa/Cairo',
+      description: 'تحت ضوء النجوم، يسعدنا دعوتكم لليلة زفافنا الساحرة.'
+    },
+    venue: {
+      name: 'The St. Regis Cairo',
+      nameAr: 'فندق سانت ريجيس القاهرة',
+      city: 'القاهرة، مصر',
+      address: '١١٨٩ كورنيش النيل — بولاق، القاهرة',
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=The+St.+Regis+Cairo',
+      coordinates: '30.0642, 31.2279'
+    },
+    media: {
+      coverImage: '/img/lune/gate.jpg',
+      ogImage: '/img/lune/gate.jpg',
+      music: '/audio/velvet-voice.mp3'
+    },
+    closing: {
+      dua: 'نسعد بوجودكم لتضيئوا ليلتنا.',
+      signoff: 'عائلتا عاصم ونصار'
+    },
+    settings: { showCountdown: true, showLocation: true, showRSVP: true, showMusic: true, showCalendar: true },
+    theme: { primaryAccent: '#e6c27a', secondaryAccent: '#18224a', bgMuted: '#0f1730' }
+  },
+  {
+    id: 'inv_ivory_sage',
+    slug: 'ivory-sage',
+    template: 'ivory-sage',
+    category: 'wedding',
+    categoryLabel: 'زفاف',
+    categoryLabelEn: 'Wedding',
+    language: 'ar',
+    tag: 'كتاب الحديقة المريمي وأوراق الشجر',
+    tagEn: 'Ivory & Sage Botanical Book',
+    titleAr: 'دعوة زفاف خالد & مي 🌿 | حديقة المريمية — وِصال',
+    titleEn: 'Khaled & Mai — Ivory Sage Book Invitation | Wisal',
+    description: 'دعوة نهارية منعشة بالعاجي والأخضر المريمي مع أوراق شجر متساقطة، غلاف كتاب 3D، شُرّابة كشف الموعد، برنامج الحفل التفاعلي، خريطة متحركة، وتأكيد حضور مباشر.',
+    descriptionEn: 'Minimal ivory and botanical sage green 3D book invitation with drifting leaves, pull-to-reveal scroll, swipeable celebration cards, story arch gallery, and RSVP.',
+    people: {
+      firstPerson: 'خالد',
+      secondPerson: 'مي',
+      firstPersonEn: 'Khaled',
+      secondPersonEn: 'Mai',
+      relation: '&'
+    },
+    event: {
+      type: 'wedding',
+      title: 'حفل زفاف خالد ومي',
+      titleEn: 'Wedding of Khaled & Mai',
+      date: '2027-03-19',
+      time: '16:30',
+      timeFormatted: '٤:٣٠ عصراً',
+      dateFormatted: 'الجمعة، ١٩ مارس ٢٠٢٧',
+      timezone: 'Africa/Cairo',
+      description: 'في أجواء الطبيعة الهادئة، يسعدنا دعوتكم لحضور حفل زفافنا.'
+    },
+    venue: {
+      name: 'Al-Yasmine Garden Villa',
+      nameAr: 'فيلا الياسمين للحدائق',
+      city: 'الشيخ زايد، الجيزة',
+      address: 'الحي الثامن — الشيخ زايد، الجيزة',
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Sheikh+Zayed+City+Giza',
+      coordinates: '30.0444, 30.9822'
+    },
+    media: {
+      coverImage: '/templates/sage-garden/p-venue.webp',
+      ogImage: '/templates/sage-garden/p-venue.webp',
+      music: '/audio/sage-garden.mp3'
+    },
+    closing: {
+      dua: 'بكم تزهر حديقتنا وتكتمل سعادتنا.',
+      signoff: 'عائلتا الديب وكامل'
+    },
+    settings: { showCountdown: true, showLocation: true, showRSVP: true, showMusic: true, showCalendar: true },
+    theme: { primaryAccent: '#4f6b4a', secondaryAccent: '#b59a63', bgMuted: '#f2f1ea' }
   }
 ];
 

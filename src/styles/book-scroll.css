@@ -1,0 +1,1192 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Tajawal:wght@400;500;700;800&display=swap');
+
+/* ==========================================================================
+   BOOK COVER & PULL-TO-REVEAL TASSEL SCROLL INVITATIONS (4 Luxury Themes)
+   1. Rose Blush      (.bs-theme-rose-blush)
+   2. Royal Marigold (.bs-theme-royal-marigold)
+   3. Midnight Gold  (.bs-theme-midnight-gold)
+   4. Ivory Sage     (.bs-theme-ivory-sage)
+   Wisal Digital Invitations (وِصال)
+   ========================================================================== */
+
+.bs-root {
+  --bs-display: 'Aref Ruqaa', 'Amiri', Georgia, serif;
+  --bs-script: 'Aref Ruqaa', 'Amiri', serif;
+  --bs-body: 'Amiri', Georgia, serif;
+  --bs-label: 'Tajawal', system-ui, sans-serif;
+
+  position: relative;
+  min-height: 100svh;
+  background: var(--bs-bg);
+  color: var(--bs-ink);
+  font-family: var(--bs-body);
+  font-size: 18px;
+  line-height: 1.7;
+  overflow-x: hidden;
+  direction: rtl;
+  -webkit-font-smoothing: antialiased;
+}
+
+.bs-root.is-locked {
+  overflow: hidden;
+  height: 100svh;
+}
+
+.bs-root * {
+  box-sizing: border-box;
+}
+
+.bs-root button {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.bs-root a {
+  color: inherit;
+}
+
+/* ---- THEME 1: ROSE BLUSH ---- */
+.bs-theme-rose-blush {
+  --bs-bg: #f8eef0;
+  --bs-paper: #fffafa;
+  --bs-ink: #4a1d2a;
+  --bs-muted: #9a6b77;
+  --bs-accent: #8c1d40;
+  --bs-onaccent: #ffffff;
+  --bs-gold: #c9a15a;
+  --bs-card: #ffffff;
+  --bs-rod: linear-gradient(180deg, #e6c47f, #b8893a);
+  --bs-cover: linear-gradient(160deg, #9b1c45, #6e0f2f);
+  --bs-covink: #fbe9ee;
+  --bs-coverbg: radial-gradient(circle at 50% 40%, #fde6ec, #f3d3db);
+  --bs-veil: linear-gradient(180deg, rgba(255, 250, 250, 0.25), rgba(255, 250, 250, 0.9) 58%);
+  --bs-rec: linear-gradient(160deg, #8c1d40, #5e0d29);
+  --bs-recink: #fbe9ee;
+  --bs-rectitle: #e6c47f;
+  --bs-phfilter: saturate(0.65);
+  --bs-phop: 0.48;
+}
+
+/* ---- THEME 2: ROYAL MARIGOLD ---- */
+.bs-theme-royal-marigold {
+  --bs-bg: #fff4e0;
+  --bs-paper: #fffaf0;
+  --bs-ink: #4a1408;
+  --bs-muted: #8a5a3c;
+  --bs-accent: #a3120f;
+  --bs-onaccent: #fff4d6;
+  --bs-gold: #c8902e;
+  --bs-card: #fffaf0;
+  --bs-rod: linear-gradient(180deg, #f2cf74, #b07a1c);
+  --bs-cover: linear-gradient(160deg, #b3150f, #6b0907);
+  --bs-covink: #ffe9b8;
+  --bs-coverbg: radial-gradient(circle at 50% 40%, #ffe7b8, #f6c77a);
+  --bs-veil: linear-gradient(180deg, rgba(255, 244, 224, 0.2), rgba(255, 244, 224, 0.92) 58%);
+  --bs-rec: linear-gradient(160deg, #a3120f, #5a0806);
+  --bs-recink: #ffe9b8;
+  --bs-rectitle: #f2cf74;
+  --bs-phfilter: saturate(0.8) sepia(0.15);
+  --bs-phop: 0.52;
+}
+
+/* ---- THEME 3: MIDNIGHT GOLD ---- */
+.bs-theme-midnight-gold {
+  --bs-bg: #0f1730;
+  --bs-paper: #141d3b;
+  --bs-ink: #efe6d2;
+  --bs-muted: #b6aec6;
+  --bs-accent: #e6c27a;
+  --bs-onaccent: #10182f;
+  --bs-gold: #d8b26a;
+  --bs-card: #18224a;
+  --bs-rod: linear-gradient(180deg, #f1d79b, #a87b2c);
+  --bs-cover: linear-gradient(160deg, #2a3a78, #141f4a);
+  --bs-covink: #efe6d2;
+  --bs-coverbg: radial-gradient(circle at 50% 35%, #1d2a5c, #090e22);
+  --bs-veil: linear-gradient(180deg, rgba(15, 23, 48, 0.18), rgba(15, 23, 48, 0.9) 58%);
+  --bs-rec: linear-gradient(160deg, #e6c27a, #b48a3e);
+  --bs-recink: #1a1430;
+  --bs-rectitle: #1a1430;
+  --bs-phfilter: saturate(0.7) brightness(0.85);
+  --bs-phop: 0.54;
+}
+
+/* ---- THEME 4: IVORY SAGE ---- */
+.bs-theme-ivory-sage {
+  --bs-bg: #f2f1ea;
+  --bs-paper: #fbfaf5;
+  --bs-ink: #2f3a2f;
+  --bs-muted: #727d6d;
+  --bs-accent: #4f6b4a;
+  --bs-onaccent: #fbfaf5;
+  --bs-gold: #b59a63;
+  --bs-card: #fbfaf5;
+  --bs-rod: linear-gradient(180deg, #d9c79a, #a48a52);
+  --bs-cover: linear-gradient(160deg, #6f8a68, #45603f);
+  --bs-covink: #f3f4ea;
+  --bs-coverbg: radial-gradient(circle at 50% 40%, #f7f6ee, #e3e6d6);
+  --bs-veil: linear-gradient(180deg, rgba(251, 250, 245, 0.2), rgba(251, 250, 245, 0.92) 58%);
+  --bs-rec: linear-gradient(160deg, #4f6b4a, #2f4530);
+  --bs-recink: #f3f4ea;
+  --bs-rectitle: #e2cfa2;
+  --bs-phfilter: saturate(0.58);
+  --bs-phop: 0.5;
+}
+
+/* ==========================================================================
+   PARTICLES CANVAS
+   ========================================================================== */
+.bs-petals {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* ==========================================================================
+   1. 3D OPENING BOOK COVER
+   ========================================================================== */
+.bs-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: var(--bs-bg);
+  perspective: 1600px;
+  cursor: pointer;
+  transition: opacity 0.9s ease 0.9s, visibility 0s 1.8s;
+}
+
+.bs-cover.is-open {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.bs-cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bs-coverbg);
+  opacity: 0.94;
+}
+
+.bs-book {
+  position: relative;
+  width: min(74vw, 320px);
+  aspect-ratio: 3 / 4.2;
+  transform-style: preserve-3d;
+  animation: bs-float 4s ease-in-out infinite;
+}
+
+@keyframes bs-float {
+  50% {
+    transform: translateY(-8px) rotate(-1deg);
+  }
+}
+
+.bs-page-in {
+  position: absolute;
+  inset: 0;
+  background: var(--bs-paper);
+  border-radius: 14px 6px 6px 14px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.45);
+}
+
+.bs-page-in .bs-mono {
+  opacity: 0.55;
+}
+
+.bs-lid {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px 6px 6px 14px;
+  background: var(--bs-cover);
+  transform-origin: right center;
+  transition: transform 1.4s cubic-bezier(0.6, 0.05, 0.3, 1);
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--bs-covink);
+  box-shadow:
+    inset 0 0 0 10px transparent,
+    inset 0 0 0 11px color-mix(in srgb, var(--bs-gold) 70%, transparent),
+    inset 0 0 0 16px transparent,
+    inset 0 0 0 17px color-mix(in srgb, var(--bs-gold) 45%, transparent),
+    0 30px 60px -18px rgba(0, 0, 0, 0.55);
+}
+
+.bs-cover.is-open .bs-lid {
+  transform: rotateY(160deg);
+}
+
+.bs-lid-title {
+  font-family: var(--bs-display);
+  font-size: clamp(26px, 7.6vw, 34px);
+  text-align: center;
+  padding: 0 24px;
+  line-height: 1.4;
+  color: var(--bs-gold);
+}
+
+.bs-lid-sub {
+  font-family: var(--bs-label);
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.88;
+  text-align: center;
+  padding: 0 18px;
+}
+
+.bs-mono {
+  width: 84px;
+  height: 84px;
+  color: var(--bs-gold);
+}
+
+.bs-tap {
+  position: absolute;
+  bottom: max(36px, env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--bs-label);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--bs-muted);
+  z-index: 2;
+}
+
+.bs-tap i {
+  display: block;
+  width: 10px;
+  height: 10px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: var(--bs-accent);
+  animation: bs-ping 1.6s infinite;
+}
+
+@keyframes bs-ping {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--bs-accent) 60%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 18px transparent;
+  }
+}
+
+/* ==========================================================================
+   2. MAIN COLUMN & SECTION RHYTHM
+   ========================================================================== */
+.bs-wrap {
+  max-width: 460px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.bs-section {
+  padding: 68px 22px;
+  position: relative;
+  text-align: center;
+}
+
+.bs-eyebrow {
+  font-family: var(--bs-label);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--bs-muted);
+  margin: 0;
+}
+
+.bs-title {
+  font-family: var(--bs-display);
+  font-weight: 400;
+  font-size: clamp(34px, 9.5vw, 44px);
+  line-height: 1.25;
+  color: var(--bs-accent);
+  margin: 10px 0 0;
+}
+
+.bs-orn {
+  display: block;
+  margin: 16px auto 0;
+  width: 150px;
+  height: 18px;
+  color: var(--bs-gold);
+}
+
+.bs-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.bs-reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ==========================================================================
+   3. HERO ARCH & TYPEWRITER NAMES
+   ========================================================================== */
+.bs-hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 38px;
+}
+
+.bs-arch {
+  position: relative;
+  width: min(84vw, 360px);
+  aspect-ratio: 3 / 4.4;
+  border-radius: 999px 999px 18px 18px;
+  overflow: hidden;
+  background: var(--bs-paper);
+  margin-top: 20px;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--bs-gold) 60%, transparent),
+    0 0 0 8px var(--bs-bg),
+    0 0 0 9px color-mix(in srgb, var(--bs-gold) 35%, transparent),
+    0 30px 70px -30px rgba(0, 0, 0, 0.45);
+}
+
+.bs-arch-ph {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: var(--bs-phfilter);
+  opacity: var(--bs-phop);
+  animation: bs-kb 22s ease-in-out infinite alternate;
+}
+
+@keyframes bs-kb {
+  to {
+    transform: scale(1.14);
+  }
+}
+
+.bs-arch-veil {
+  position: absolute;
+  inset: 0;
+  background: var(--bs-veil);
+}
+
+.bs-arch-in {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 34px 20px;
+  gap: 4px;
+}
+
+.bs-arch-in .bs-mono {
+  width: 58px;
+  height: 58px;
+  margin-bottom: 10px;
+}
+
+.bs-name {
+  font-family: var(--bs-script);
+  font-size: clamp(44px, 12.5vw, 58px);
+  line-height: 1.2;
+  color: var(--bs-accent);
+  min-height: 1.25em;
+}
+
+.bs-cur {
+  display: inline-block;
+  width: 2px;
+  height: 0.75em;
+  background: var(--bs-accent);
+  margin-inline-start: 4px;
+  vertical-align: -0.05em;
+  animation: bs-blink 0.8s steps(1) infinite;
+}
+
+@keyframes bs-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.bs-amp {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 36px;
+  color: var(--bs-gold);
+  line-height: 0.9;
+  margin: 4px 0;
+}
+
+.bs-par {
+  font-family: var(--bs-label);
+  font-size: 13px;
+  color: var(--bs-muted);
+  line-height: 1.6;
+  min-height: 2.2em;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.bs-par.is-in {
+  opacity: 1;
+}
+
+.bs-inv-line {
+  margin-top: 24px;
+  font-family: var(--bs-body);
+  font-size: 19px;
+  line-height: 1.75;
+  color: var(--bs-ink);
+  max-width: 320px;
+  opacity: 0;
+  transition: opacity 1s ease 0.15s;
+}
+
+.bs-inv-line.is-in {
+  opacity: 1;
+}
+
+.bs-scrollhint {
+  margin-top: 24px;
+  width: 22px;
+  height: 34px;
+  border: 1.5px solid var(--bs-muted);
+  border-radius: 12px;
+  position: relative;
+  opacity: 0.72;
+}
+
+.bs-scrollhint::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  width: 3px;
+  height: 7px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--bs-muted);
+  animation: bs-sh 1.6s infinite;
+}
+
+@keyframes bs-sh {
+  to {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   4. PULL-TO-REVEAL TASSEL SCROLL
+   ========================================================================== */
+.bs-scroll-box {
+  position: relative;
+  width: min(84vw, 330px);
+  margin: 34px auto 0;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.bs-rod {
+  position: relative;
+  height: 18px;
+  border-radius: 9px;
+  background: var(--bs-rod);
+  box-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+  z-index: 3;
+}
+
+.bs-rod::before,
+.bs-rod::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  width: 16px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--bs-rod);
+}
+
+.bs-rod::before {
+  left: -8px;
+}
+
+.bs-rod::after {
+  right: -8px;
+}
+
+.bs-paper {
+  position: relative;
+  margin: 0 10px;
+  height: 0;
+  overflow: hidden;
+  background: var(--bs-paper);
+  box-shadow:
+    inset 0 10px 14px -10px rgba(0, 0, 0, 0.25),
+    inset 0 -10px 14px -10px rgba(0, 0, 0, 0.25);
+  transition: height 0.25s ease-out;
+}
+
+.bs-paper.is-dragging {
+  transition: none;
+}
+
+.bs-pin {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 290px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 1px solid color-mix(in srgb, var(--bs-gold) 50%, transparent);
+  margin: 14px;
+  border-radius: 6px;
+}
+
+.bs-pin-dow {
+  font-family: var(--bs-label);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--bs-muted);
+}
+
+.bs-pin-dd {
+  font-family: var(--bs-display);
+  font-size: 76px;
+  line-height: 1.05;
+  color: var(--bs-accent);
+}
+
+.bs-pin-mm {
+  font-family: var(--bs-script);
+  font-size: 32px;
+  color: var(--bs-accent);
+  line-height: 1.25;
+}
+
+.bs-pin-yy {
+  font-family: var(--bs-label);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--bs-muted);
+}
+
+.bs-tassel {
+  position: absolute;
+  left: 50%;
+  top: 18px;
+  width: 52px;
+  margin-left: -26px;
+  height: 98px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: grab;
+  z-index: 4;
+  transition: top 0.25s ease-out;
+}
+
+.bs-tassel.is-dragging {
+  transition: none;
+  cursor: grabbing;
+}
+
+.bs-tassel-str {
+  width: 2px;
+  height: 40px;
+  background: var(--bs-gold);
+}
+
+.bs-tassel-knot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bs-gold);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.bs-tassel-fr {
+  width: 20px;
+  height: 34px;
+  background: repeating-linear-gradient(90deg, var(--bs-accent) 0 2px, transparent 2px 4px);
+  border-radius: 0 0 6px 6px;
+  animation: bs-sway 2.6s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+@keyframes bs-sway {
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+.bs-pullhint {
+  margin-top: 112px;
+  font-family: var(--bs-label);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--bs-muted);
+  transition: opacity 0.4s;
+}
+
+.bs-done .bs-pullhint {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bs-cd {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.bs-done .bs-cd,
+.bs-done .bs-seeyou,
+.bs-done .bs-cal {
+  opacity: 1;
+}
+
+.bs-cd-item {
+  min-width: 66px;
+  padding: 10px 6px;
+  border-radius: 12px;
+  background: var(--bs-card);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--bs-gold) 35%, transparent);
+}
+
+.bs-cd-item b {
+  display: block;
+  font-family: var(--bs-display);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--bs-accent);
+  line-height: 1.15;
+}
+
+.bs-cd-item span {
+  font-family: var(--bs-label);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--bs-muted);
+}
+
+.bs-seeyou {
+  margin-top: 18px;
+  font-family: var(--bs-body);
+  font-size: 17px;
+  color: var(--bs-muted);
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.bs-cal {
+  margin-top: 18px;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.bs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-family: var(--bs-label);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.bs-btn:active {
+  transform: scale(0.96);
+}
+
+.bs-btn--line {
+  box-shadow: inset 0 0 0 1.5px var(--bs-accent);
+  color: var(--bs-accent);
+}
+
+.bs-btn--fill {
+  background: var(--bs-accent);
+  color: var(--bs-onaccent);
+}
+
+/* ==========================================================================
+   5. SWIPEABLE CELEBRATIONS & STORY RAILS
+   ========================================================================== */
+.bs-rail {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 32px 14vw 22px;
+  margin: 0 -22px;
+  scrollbar-width: none;
+}
+
+.bs-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.bs-ev {
+  flex: 0 0 74vw;
+  max-width: 295px;
+  scroll-snap-align: center;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--bs-card);
+  box-shadow:
+    0 22px 40px -24px rgba(0, 0, 0, 0.4),
+    0 0 0 1px color-mix(in srgb, var(--bs-gold) 28%, transparent);
+  text-align: center;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.bs-ev.is-dim {
+  transform: scale(0.92);
+  opacity: 0.62;
+}
+
+.bs-ev-top {
+  height: 144px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.bs-ev-top::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 120%, rgba(255, 255, 255, 0.35), transparent 60%);
+}
+
+.bs-ev-ic {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  display: grid;
+  place-items: center;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.4);
+}
+
+.bs-ev-ic svg {
+  width: 38px;
+  height: 38px;
+}
+
+.bs-ev-body {
+  padding: 20px 18px 22px;
+}
+
+.bs-ev-body h3 {
+  font-family: var(--bs-display);
+  font-weight: 400;
+  font-size: 27px;
+  color: var(--bs-ink);
+  line-height: 1.3;
+  margin: 0;
+}
+
+.bs-ev-when {
+  margin: 6px 0 2px;
+  font-family: var(--bs-label);
+  font-size: 13.5px;
+  color: var(--bs-muted);
+}
+
+.bs-ev-where {
+  margin: 0;
+  font-family: var(--bs-label);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--bs-ink);
+}
+
+.bs-dress {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 7px 14px 7px 10px;
+  border-radius: 999px;
+  background: var(--bs-bg);
+  font-family: var(--bs-label);
+  font-size: 12.5px;
+}
+
+.bs-dress i {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(0, 0, 0, 0.08);
+}
+
+.bs-dress small {
+  display: block;
+  font-size: 10px;
+  color: var(--bs-muted);
+  text-align: right;
+}
+
+.bs-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.bs-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--bs-accent) 26%, transparent);
+  transition: all 0.3s ease;
+}
+
+.bs-dots i.is-on {
+  width: 20px;
+  background: var(--bs-accent);
+}
+
+.bs-swipe-lbl {
+  margin-top: 12px;
+  font-family: var(--bs-label);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--bs-muted);
+}
+
+/* Story Arch Frames */
+.bs-st {
+  flex: 0 0 66vw;
+  max-width: 265px;
+  scroll-snap-align: center;
+  text-align: center;
+  margin: 0;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.bs-st.is-dim {
+  transform: scale(0.9);
+  opacity: 0.58;
+}
+
+.bs-st-ph {
+  aspect-ratio: 3 / 4;
+  border-radius: 999px 999px 14px 14px;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--bs-card);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--bs-gold) 50%, transparent),
+    0 0 0 7px var(--bs-bg),
+    0 0 0 8px color-mix(in srgb, var(--bs-gold) 30%, transparent);
+}
+
+.bs-st p {
+  margin: 16px 0 2px;
+  font-family: var(--bs-script);
+  font-size: 23px;
+  color: var(--bs-accent);
+  line-height: 1.3;
+}
+
+.bs-st small {
+  font-family: var(--bs-label);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--bs-muted);
+}
+
+/* ==========================================================================
+   6. RECEPTION CARD & ANIMATED ROUTE MAP
+   ========================================================================== */
+.bs-rec {
+  margin: 18px auto 0;
+  max-width: 360px;
+  border-radius: 22px;
+  padding: 38px 24px;
+  background: var(--bs-rec);
+  color: var(--bs-recink);
+  box-shadow:
+    inset 0 0 0 8px transparent,
+    inset 0 0 0 9px color-mix(in srgb, var(--bs-gold) 65%, transparent),
+    0 30px 60px -30px rgba(0, 0, 0, 0.55);
+}
+
+.bs-rec .bs-eyebrow {
+  color: color-mix(in srgb, var(--bs-recink) 80%, transparent);
+}
+
+.bs-rec h3 {
+  font-family: var(--bs-display);
+  font-weight: 400;
+  font-size: 36px;
+  color: var(--bs-rectitle);
+  line-height: 1.25;
+  margin: 8px 0 0;
+}
+
+.bs-rec-icon {
+  width: 54px;
+  height: 54px;
+  margin: 16px auto;
+  color: var(--bs-rectitle);
+}
+
+.bs-rec-date {
+  font-family: var(--bs-label);
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.bs-rec-where {
+  font-family: var(--bs-label);
+  font-size: 14px;
+  opacity: 0.9;
+  margin: 0;
+  line-height: 1.7;
+}
+
+.bs-rec-code {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bs-rectitle) 70%, transparent);
+  font-family: var(--bs-label);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--bs-rectitle);
+}
+
+/* Animated Vector Map */
+.bs-map {
+  margin: 26px auto 0;
+  max-width: 380px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--bs-card);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--bs-gold) 32%, transparent);
+}
+
+.bs-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bs-map-route {
+  stroke-dasharray: 6 7;
+  stroke-dashoffset: 300;
+}
+
+.bs-map.is-in .bs-map-route {
+  animation: bs-dash 2.8s ease forwards;
+}
+
+@keyframes bs-dash {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.bs-map-pin {
+  transform-origin: 300px 64px;
+  transform: scale(0);
+}
+
+.bs-map.is-in .bs-map-pin {
+  animation: bs-pin 0.6s 2.2s cubic-bezier(0.3, 1.6, 0.5, 1) forwards;
+}
+
+@keyframes bs-pin {
+  to {
+    transform: scale(1);
+  }
+}
+
+.bs-venue {
+  padding: 20px 18px 24px;
+}
+
+.bs-venue h3 {
+  font-family: var(--bs-display);
+  font-weight: 400;
+  font-size: 27px;
+  color: var(--bs-accent);
+  margin: 0 0 4px;
+}
+
+.bs-venue p {
+  font-family: var(--bs-label);
+  font-size: 14px;
+  color: var(--bs-muted);
+  margin: 0;
+}
+
+.bs-acts {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   7. INTEGRATED WISAL RSVP CARD & FOOTER
+   ========================================================================== */
+.bs-rsvp-box {
+  margin: 24px auto 0;
+  max-width: 380px;
+  background: var(--bs-card);
+  border-radius: 20px;
+  padding: 22px 18px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--bs-gold) 35%, transparent);
+  font-family: var(--bs-label);
+  text-align: center;
+}
+
+.bs-rsvp-input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1.5px solid color-mix(in srgb, var(--bs-gold) 45%, transparent);
+  background: var(--bs-paper);
+  color: var(--bs-ink);
+  font-family: inherit;
+  font-size: 15px;
+  margin-top: 10px;
+}
+
+.bs-rsvp-pills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.bs-rsvp-pill {
+  padding: 10px 8px;
+  border-radius: 12px;
+  border: 1.5px solid color-mix(in srgb, var(--bs-gold) 45%, transparent);
+  background: var(--bs-paper);
+  color: var(--bs-ink);
+  font-weight: 700;
+  font-size: 13.5px;
+}
+
+.bs-rsvp-pill.is-active {
+  background: var(--bs-accent);
+  color: var(--bs-onaccent);
+  border-color: var(--bs-accent);
+}
+
+.bs-closing {
+  margin-top: 26px;
+  font-family: var(--bs-script);
+  font-size: 29px;
+  color: var(--bs-accent);
+  line-height: 1.35;
+}
+
+.bs-fam {
+  margin-top: 6px;
+  font-family: var(--bs-label);
+  font-size: 14px;
+  color: var(--bs-muted);
+}
+
+.bs-made {
+  margin-top: 38px;
+  font-family: var(--bs-label);
+  font-size: 12px;
+  color: var(--bs-muted);
+  opacity: 0.85;
+}
+
+.bs-made a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ==========================================================================
+   8. FLOATING MUSIC BUTTON
+   ========================================================================== */
+.bs-music {
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 55;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--bs-card);
+  box-shadow:
+    0 8px 20px -8px rgba(0, 0, 0, 0.4),
+    0 0 0 1px color-mix(in srgb, var(--bs-gold) 45%, transparent);
+  display: grid;
+  place-items: center;
+  color: var(--bs-accent);
+}
+
+.bs-music svg {
+  width: 20px;
+  height: 20px;
+}
+
+.bs-music.is-on svg {
+  animation: bs-spin 4s linear infinite;
+}
+
+@keyframes bs-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bs-root *,
+  .bs-root *::before,
+  .bs-root *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

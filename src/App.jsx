@@ -18,6 +18,8 @@ import VeilPage from './pages/VeilPage';
 import SageGardenPage from './pages/SageGardenPage';
 import VelvetVoicePage from './pages/VelvetVoicePage';
 import RozanaPage from './pages/RozanaPage';
+import VelvetScrollPage from './pages/VelvetScrollPage';
+import BookScrollInvitationPage from './pages/BookScrollInvitationPage';
 import ResponsesDashboardPage from './pages/ResponsesDashboardPage';
 import GuestDashboardPage from './pages/GuestDashboardPage';
 import LinkGeneratorPage from './pages/LinkGeneratorPage';
@@ -65,7 +67,12 @@ function LayoutWrapper() {
     location.pathname === '/veil' ||
     location.pathname === '/sage-garden' ||
     location.pathname === '/velvet-voice' ||
-    location.pathname === '/rozana';
+    location.pathname === '/rozana' ||
+    location.pathname === '/velvet-scroll' ||
+    location.pathname === '/rose-blush' ||
+    location.pathname === '/royal-marigold' ||
+    location.pathname === '/midnight-gold' ||
+    location.pathname === '/ivory-sage';
 
   return (
     <div className="app-layout-container">
@@ -107,6 +114,16 @@ function LayoutWrapper() {
         <Route path="/invite/velvet-voice" element={<VelvetVoicePage />} />
         <Route path="/rozana" element={<RozanaPage />} />
         <Route path="/invite/rozana" element={<RozanaPage />} />
+        <Route path="/velvet-scroll" element={<VelvetScrollPage />} />
+        <Route path="/invite/velvet-scroll" element={<VelvetScrollPage />} />
+        <Route path="/rose-blush" element={<BookScrollInvitationPage themeKey="rose-blush" />} />
+        <Route path="/invite/rose-blush" element={<BookScrollInvitationPage themeKey="rose-blush" />} />
+        <Route path="/royal-marigold" element={<BookScrollInvitationPage themeKey="royal-marigold" />} />
+        <Route path="/invite/royal-marigold" element={<BookScrollInvitationPage themeKey="royal-marigold" />} />
+        <Route path="/midnight-gold" element={<BookScrollInvitationPage themeKey="midnight-gold" />} />
+        <Route path="/invite/midnight-gold" element={<BookScrollInvitationPage themeKey="midnight-gold" />} />
+        <Route path="/ivory-sage" element={<BookScrollInvitationPage themeKey="ivory-sage" />} />
+        <Route path="/invite/ivory-sage" element={<BookScrollInvitationPage themeKey="ivory-sage" />} />
         <Route path="/invite/:slug" element={<InvitationPage />} />
         <Route path="/responses/:invitationId" element={<ResponsesDashboardPage />} />
         <Route path="/guests" element={<GuestDashboardPage />} />

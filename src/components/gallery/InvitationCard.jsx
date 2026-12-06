@@ -38,6 +38,16 @@ export function InvitationCard({ item }) {
         return '𓇢';
       case 'rozana':
         return '❀';
+      case 'velvet-scroll':
+        return '💌';
+      case 'rose-blush':
+        return '🌹';
+      case 'royal-marigold':
+        return '👑';
+      case 'midnight-gold':
+        return '✦';
+      case 'ivory-sage':
+        return '🌿';
       case 'classic':
       case 'wax':
       default:
