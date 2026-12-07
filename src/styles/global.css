@@ -2068,8 +2068,8 @@ img {
 
 .category-scroll-tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-xs);
-  overflow-x: auto;
   padding-bottom: 4px;
 }
 
@@ -2514,13 +2514,19 @@ img {
     text-align: center;
   }
 
+  .gallery-filter-toolbar {
+    padding-inline: 16px;
+  }
+
   .toolbar-container {
     flex-direction: column;
     align-items: stretch;
+    gap: var(--space-md);
   }
 
   .search-input-wrapper {
     width: 100%;
+    min-width: 0;
   }
 
   .faq-contact-card {
@@ -2732,15 +2738,21 @@ html {
     background: var(--color-sand-50, rgba(200, 160, 90, 0.12));
   }
 
-  /* Horizontal Filter Bar on Mobile */
+  /* Wrap all occasion tabs on mobile so every category is visible at a glance */
   .category-scroll-tabs {
-    padding-inline: 4px;
-    overscroll-behavior-x: contain;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    overflow-x: visible;
+    padding-inline: 0;
   }
-  .category-scroll-tabs::-webkit-scrollbar {
-    display: none;
+
+  .category-tab-btn {
+    min-height: 40px;
+    padding: 7px 14px;
+    font-size: 13px;
   }
 
   /* Prevent iframe overflow on mobile */
